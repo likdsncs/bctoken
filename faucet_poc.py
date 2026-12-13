@@ -159,6 +159,32 @@ def solve_pow(salt, bits, cap=5_000_000):
     raise RuntimeError("PoW not found within cap")
 
 
+
+# ------------------------------------------------- finding F5: real signer
+# personal_sign over faucetMessage(), exactly as js/live.js:394-419 does it.
+# Only ever used with a key you own; the claim still goes to YOUR address.
+try:
+    from eth_account import Account
+    _HAS_EA = True
+except Exception:
+    _HAS_EA = False
+
+
+def sign_claim(key, address, issued_at):
+    msg = f"BC Faucet\nClaim 1 BC to {address.lower()}\nIssued: {issued_at}"
+    return Account.sign_message(msg.encode(), key).signature.hex()
+
+
+def submit_claim(captcha, answer, nonce, key, address):
+    """One full automated claim: mint -> decode -> pow -> sign -> POST."""
+    from datetime import datetime, timezone
+    issued_at = datetime.now(timezone.utc).isoformat().replace("+00:00", "Z")
+    sig = sign_claim(key, address, issued_at)
+    payload = {"address": address, "issuedAt": issued_at, "signature": sig,
+               "captcha": {"id": captcha["id"], "answer": answer, "nonce": nonce}}
+    return post("/faucet/claim", payload)
+
+
 # ------------------------------------------------------------------- driver
 def main():
     ap = argparse.ArgumentParser()
@@ -200,10 +226,23 @@ def main():
 
     if args.submit:
         if not (args.key and args.address):
-            sys.exit("[x] --submit needs --key and --address (real signer). "
-                     "Refusing to sign with a placeholder.")
-        sys.exit("[x] signing not implemented in this PoC; wire ethers/viem "
-                 "personal_sign over faucetMessage(address, issuedAt) here.")
+            sys.exit("[x] --submit needs --key and --address (the burner you own).")
+        if not _HAS_EA:
+            sys.exit("[x] pip install eth-account to enable local signing.")
+        if not ok:
+            sys.exit("[x] no captcha decoded cleanly; refusing to burn an attempt.")
+        # Re-mint fresh for the live attempt (previous ones are demo samples).
+        t0 = time.time()
+        c = get("/faucet/captcha")
+        answer, nglyphs = read_captcha(c["image"])
+        nonce = solve_pow(c["salt"], c["bits"])
+        status, body = submit_claim(c, answer, nonce, args.key, args.address)
+        dt = time.time() - t0
+        print(f"[+] end-to-end claim: HTTP+decode+pow+sign+POST in {dt:.2f}s "
+              f"(status={status}) -> {json.dumps(body)}")
+        if status == 200 and body.get("ok"):
+            print("[!] CONFIRMED: scripted claim beat every human. Fix per FINDINGS.md.")
+        sys.exit(0)
 
     print("[*] stopped before /faucet/claim: no hourly coin was consumed.")
 
