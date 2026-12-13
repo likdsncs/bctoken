@@ -1,0 +1,1345 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>$BC - BC Core v0.1.0 · You missed 2009. Welcome back.</title>
+<meta name="description" content="$BC Genesis Season: 21 million coins, 21 weeks, 21-day halvings, 7 eras, one meme. Burn $BC for a mining rig, mine every block and live through Bitcoin history again - in the 2009 client.">
+<meta property="og:title" content="$BC - You missed 2009. Welcome back.">
+<meta property="og:description" content="21 Million Coins. 21 Weeks. 21-Day Halvings. 7 Eras. One Meme. The Genesis Season, run from a 2009 wallet client.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://bctoken.org/">
+<meta property="og:image" content="https://bctoken.org/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#E6E5EB">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/xp.css">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/pages.css">
+</head>
+<body class="era-0">
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <defs>
+    <radialGradient id="g-coin" cx="38%" cy="32%" r="72%"><stop offset="0" stop-color="#FFF6C2"/><stop offset=".42" stop-color="#F7C93A"/><stop offset=".85" stop-color="#C98E0C"/><stop offset="1" stop-color="#9C6A00"/></radialGradient>
+    <linearGradient id="g-rim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE89A"/><stop offset=".5" stop-color="#D9A21A"/><stop offset="1" stop-color="#6B4300"/></linearGradient>
+    <linearGradient id="g-send" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C4F59A"/><stop offset=".45" stop-color="#5CC433"/><stop offset="1" stop-color="#278A12"/></linearGradient>
+    <linearGradient id="g-metal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".5" stop-color="#C9CCD7"/><stop offset="1" stop-color="#7F8498"/></linearGradient>
+    <linearGradient id="g-blue" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7FB2F0"/><stop offset="1" stop-color="#2155B8"/></linearGradient>
+    <linearGradient id="g-red" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F59A86"/><stop offset="1" stop-color="#C23A1E"/></linearGradient>
+    <linearGradient id="g-folder" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE9A0"/><stop offset="1" stop-color="#E8B640"/></linearGradient>
+  </defs>
+  <symbol id="i-coin" viewBox="0 0 32 32">
+    <circle cx="16" cy="16" r="15.2" fill="url(#g-rim)"/>
+    <circle cx="16" cy="16" r="12.4" fill="url(#g-coin)" stroke="#A06C00" stroke-width=".9"/>
+    <text x="16" y="20.4" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-weight="700" font-size="12" fill="#FFF3C4" stroke="#8A5A00" stroke-width=".5" paint-order="stroke">BC</text>
+  </symbol>
+  <symbol id="i-send" viewBox="0 0 32 32">
+    <path d="M3 11.5h13V4.5L29.5 16 16 27.5v-7H3z" fill="url(#g-send)" stroke="#1D6A0F" stroke-width="1.3" stroke-linejoin="round"/>
+    <path d="M5 13.5h13V9" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="1.2"/>
+  </symbol>
+  <symbol id="i-book" viewBox="0 0 32 32">
+    <path d="M2.5 7.5c4.5-2.2 9-2 13.5 1 4.5-3 9-3.2 13.5-1v19c-4.5-2-9-1.8-13.5 1-4.5-2.8-9-3-13.5-1z" fill="url(#g-blue)" stroke="#173F86" stroke-width="1.1" stroke-linejoin="round"/>
+    <path d="M4.5 8.6c3.8-1.4 7.6-1.1 11 1.2v15.6c-3.4-2-7.2-2.4-11-1.1z" fill="#fff"/>
+    <path d="M27.5 8.6c-3.8-1.4-7.6-1.1-11 1.2v15.6c3.4-2 7.2-2.4 11-1.1z" fill="#EEF2FA"/>
+    <path d="M7 12.5h6M7 15.5h6M7 18.5h5M19 12.5h6M19 15.5h6M19 18.5h4.5" stroke="#97A6C8" stroke-width="1"/>
+  </symbol>
+  <symbol id="i-tap" viewBox="0 0 32 32">
+    <rect x="2.5" y="8" width="6" height="11" rx="1.4" fill="url(#g-metal)" stroke="#50566C"/>
+    <path d="M8.5 10h12.5a4.5 4.5 0 0 1 4.5 4.5V18h-5v-3h-12z" fill="url(#g-metal)" stroke="#50566C" stroke-linejoin="round"/>
+    <rect x="12" y="4" width="7" height="3.6" rx="1" fill="url(#g-red)" stroke="#7A1410"/>
+    <path d="M15.5 7.6V10" stroke="#50566C" stroke-width="1.6"/>
+    <path d="M23 20.5s-2.6 3.3-2.6 5a2.6 2.6 0 0 0 5.2 0c0-1.7-2.6-5-2.6-5z" fill="#57AEF2" stroke="#1C5FA8"/>
+  </symbol>
+  <symbol id="i-pick" viewBox="0 0 32 32">
+    <path d="M5.5 27.5L19.5 13.5" stroke="#5E3A16" stroke-width="3.6" stroke-linecap="round"/>
+    <path d="M5.5 27.5L19.5 13.5" stroke="#D49A5A" stroke-width="1.3" stroke-linecap="round"/>
+    <path d="M7.5 7.8C13.6 3.4 22.2 4.2 28 10.2c-4.6-2-9.6-2-13.1.4L11.7 7.6c-1.4.4-2.8.5-4.2.2z" fill="url(#g-metal)" stroke="#454A5E" stroke-linejoin="round"/>
+    <path d="M24.4 4.6c2.2 4 2.6 8.6 1 13.3-.4-4.1-2-7.8-4.6-10.6z" fill="url(#g-metal)" stroke="#454A5E" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="i-stop" viewBox="0 0 32 32">
+    <rect x="6" y="6" width="20" height="20" rx="3" fill="url(#g-red)" stroke="#7A1410" stroke-width="1.3"/>
+    <rect x="9" y="8.5" width="14" height="5" rx="2" fill="#fff" fill-opacity=".35"/>
+  </symbol>
+  <symbol id="i-info" viewBox="0 0 16 16">
+    <circle cx="8" cy="8" r="7.2" fill="url(#g-blue)" stroke="#173F86"/>
+    <rect x="7" y="7" width="2" height="5" fill="#fff"/><circle cx="8" cy="4.6" r="1.2" fill="#fff"/>
+  </symbol>
+  <symbol id="i-warn" viewBox="0 0 16 16">
+    <path d="M8 1.2l7 13H1z" fill="#FFD43B" stroke="#9A6A00" stroke-linejoin="round"/>
+    <rect x="7.1" y="5.2" width="1.8" height="5" fill="#222"/><rect x="7.1" y="11.2" width="1.8" height="1.8" fill="#222"/>
+  </symbol>
+  <symbol id="i-speaker-on" viewBox="0 0 16 16">
+    <path d="M2 6h3l4-3.5v11L5 10H2z" fill="url(#g-metal)" stroke="#3A3F52" stroke-linejoin="round"/>
+    <path d="M11 5.5c1.3 1.4 1.3 3.6 0 5M12.8 3.8c2.2 2.4 2.2 6 0 8.4" fill="none" stroke="#3A3F52" stroke-width="1.2" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="i-speaker-off" viewBox="0 0 16 16">
+    <path d="M2 6h3l4-3.5v11L5 10H2z" fill="url(#g-metal)" stroke="#3A3F52" stroke-linejoin="round"/>
+    <path d="M10.5 5.5l4.5 5M15 5.5l-4.5 5" stroke="#C23A1E" stroke-width="1.6" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="i-doc" viewBox="0 0 32 32">
+    <path d="M7 2.5h13l6 6v21H7z" fill="#fff" stroke="#5B6175" stroke-linejoin="round"/>
+    <path d="M20 2.5v6h6" fill="#E3E6EF" stroke="#5B6175" stroke-linejoin="round"/>
+    <path d="M10 12h13M10 15h13M10 18h13M10 21h9M10 24h11" stroke="#7E8AAE" stroke-width="1"/>
+    <rect x="3" y="20" width="14" height="9" rx="1" fill="url(#g-blue)" stroke="#173F86"/>
+    <text x="10" y="27" text-anchor="middle" font-family="Tahoma, Verdana, sans-serif" font-size="6" font-weight="700" fill="#fff">TXT</text>
+  </symbol>
+  <symbol id="i-folder" viewBox="0 0 16 16">
+    <path d="M1 3.5h5l1.2 1.5H15v8.5H1z" fill="url(#g-folder)" stroke="#A9781A" stroke-linejoin="round"/>
+    <path d="M1 6h14" stroke="#FFF6D0"/>
+  </symbol>
+  <symbol id="i-passport" viewBox="0 0 32 32">
+    <rect x="5" y="3" width="22" height="26" rx="2" fill="url(#g-blue)" stroke="#173F86"/>
+    <circle cx="16" cy="13" r="6" fill="none" stroke="#FFE59A" stroke-width="1.4"/>
+    <path d="M10 13h12M16 7c-2.4 3.6-2.4 8.4 0 12M16 7c2.4 3.6 2.4 8.4 0 12" fill="none" stroke="#FFE59A" stroke-width="1"/>
+    <rect x="10" y="22.5" width="12" height="2.4" rx="1" fill="#FFE59A"/>
+  </symbol>
+  <symbol id="i-block" viewBox="0 0 32 32">
+    <path d="M16 3l12 6-12 6-12-6z" fill="#FFE08A" stroke="#6B4300" stroke-linejoin="round"/>
+    <path d="M4 9l12 6v14L4 23z" fill="#F2B51C" stroke="#6B4300" stroke-linejoin="round"/>
+    <path d="M28 9l-12 6v14l12-6z" fill="#C98E0C" stroke="#6B4300" stroke-linejoin="round"/>
+    <path d="M8 14.5l4 2M8 18l4 2" stroke="#6B4300" stroke-width=".8"/>
+  </symbol>
+  <symbol id="i-halving" viewBox="0 0 32 32">
+    <path d="M14 3.4a12.6 12.6 0 0 0 0 25.2z" fill="url(#g-coin)" stroke="#8A5A00" transform="translate(-1.6 1.2)"/>
+    <path d="M18 3.4a12.6 12.6 0 0 1 0 25.2z" fill="url(#g-coin)" stroke="#8A5A00" transform="translate(1.6 -1.2)"/>
+    <path d="M16 1v30" stroke="#C23A1E" stroke-width="1.2" stroke-dasharray="2 2"/>
+  </symbol>
+  <symbol id="i-cpu" viewBox="0 0 32 32">
+    <rect x="1.5" y="5.5" width="19" height="15" rx="2" fill="#ECE5CE" stroke="#6E6650"/>
+    <rect x="4" y="8" width="14" height="10" fill="#1F3D6B" stroke="#4A4636"/>
+    <path d="M5.5 10.5h7M5.5 13h9M5.5 15.5h5" stroke="#79E68A"/>
+    <path d="M8 20.5h6l1.2 3H6.8z" fill="#D8D0B6" stroke="#6E6650" stroke-linejoin="round"/>
+    <rect x="22" y="3.5" width="8.5" height="22" rx="1" fill="#ECE5CE" stroke="#6E6650"/>
+    <path d="M23.8 6.5h5M23.8 9h5" stroke="#8C8470"/>
+    <circle cx="26.2" cy="21" r="1.2" fill="#3BD23B" stroke="#1E6B10" stroke-width=".5"/>
+    <rect x="2" y="26" width="18" height="3" rx="1" fill="#DAD3BD" stroke="#6E6650"/>
+  </symbol>
+  <symbol id="i-gpu" viewBox="0 0 32 32">
+    <rect x="2" y="7.5" width="28" height="15" rx="1.5" fill="#B5222A" stroke="#5E0F12"/>
+    <circle cx="11" cy="15" r="5.6" fill="#2A2A33" stroke="#0E0E12"/>
+    <path d="M11 9.8v10.4M5.8 15h10.4M7.4 11.4l7.2 7.2M14.6 11.4l-7.2 7.2" stroke="#70707E" stroke-width="1.3"/>
+    <circle cx="11" cy="15" r="1.7" fill="#B5222A"/>
+    <rect x="19" y="10.5" width="9" height="9" fill="#8E8E9C" stroke="#4A4A58"/>
+    <path d="M20 12.5h7M20 14.5h7M20 16.5h7" stroke="#C9C9D3"/>
+    <path d="M5 22.5v4h3v-4M10 22.5v4h12v-4" fill="#E8B640" stroke="#8A5A00"/>
+  </symbol>
+  <symbol id="i-fpga" viewBox="0 0 32 32">
+    <rect x="2" y="5" width="28" height="22" rx="1.5" fill="#2E7D3A" stroke="#123D18"/>
+    <path d="M4.5 8.5h5M4.5 11.5h3M22.5 8.5h5M24.5 11.5h3M4.5 23.5h6M21.5 23.5h6" stroke="#E8C76A"/>
+    <path d="M8 12h2M8 15h2M8 18h2M8 21h2M22 12h2M22 15h2M22 18h2M22 21h2M12 8v2M15 8v2M18 8v2M21 8v2" stroke="#C9C9D3"/>
+    <rect x="10" y="10" width="12" height="12" fill="#2A2A33" stroke="#0E0E12"/>
+    <text x="16" y="17.6" text-anchor="middle" font-family="Tahoma, Verdana, sans-serif" font-size="4.4" font-weight="700" fill="#C9C9D3">FPGA</text>
+  </symbol>
+  <symbol id="i-asic" viewBox="0 0 32 32">
+    <rect x="2" y="7" width="28" height="19" rx="2" fill="url(#g-metal)" stroke="#454A5E"/>
+    <circle cx="11" cy="16.5" r="6" fill="#3A3E4C" stroke="#1E2029"/>
+    <circle cx="11" cy="16.5" r="4" fill="none" stroke="#6A6E80"/><circle cx="11" cy="16.5" r="1.8" fill="none" stroke="#6A6E80"/>
+    <circle cx="23.5" cy="11.5" r="1.3" fill="#3BD23B"/><circle cx="27" cy="11.5" r="1.3" fill="#F2B51C"/>
+    <path d="M20 16.5h8M20 19h8M20 21.5h8" stroke="#7F8498"/>
+  </symbol>
+  <symbol id="i-farm" viewBox="0 0 32 32">
+    <path d="M1 28.5h30" stroke="#454A5E"/>
+    <g fill="url(#g-metal)" stroke="#454A5E"><rect x="2" y="5" width="8" height="23" rx="1"/><rect x="12" y="5" width="8" height="23" rx="1"/><rect x="22" y="5" width="8" height="23" rx="1"/></g>
+    <g stroke="#7F8498"><path d="M3.5 12h5M3.5 16h5M3.5 20h5M3.5 24h5M13.5 12h5M13.5 16h5M13.5 20h5M13.5 24h5M23.5 12h5M23.5 16h5M23.5 20h5M23.5 24h5"/></g>
+    <g fill="#3BD23B"><circle cx="4.5" cy="8.3" r="1"/><circle cx="14.5" cy="8.3" r="1"/><circle cx="24.5" cy="8.3" r="1"/></g>
+    <g fill="#F2B51C"><circle cx="7.5" cy="8.3" r="1"/><circle cx="17.5" cy="8.3" r="1"/><circle cx="27.5" cy="8.3" r="1"/></g>
+  </symbol>
+  <symbol id="i-news" viewBox="0 0 32 32">
+    <path d="M4 4.5h21v21.5a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z" fill="#fff" stroke="#5B6175"/>
+    <path d="M25 9.5h3v16.5a2 2 0 0 1-2 2h-3" fill="#E3E6EF" stroke="#5B6175"/>
+    <rect x="7" y="7.5" width="15" height="4" fill="#2A2A33"/>
+    <path d="M7 14.5h6.5M7 17h6.5M7 19.5h6.5M7 22h6.5M15.5 14.5h6.5M15.5 17h6.5M15.5 19.5h6.5M15.5 22h4.5" stroke="#8C93A8"/>
+  </symbol>
+  <symbol id="i-pizza" viewBox="0 0 32 32">
+    <path d="M3.5 7.5c8.4-4.4 16.6-4.4 25 0L16 29.5z" fill="#F7C548" stroke="#9A5A10" stroke-linejoin="round"/>
+    <path d="M3.5 7.5c8.4-4.4 16.6-4.4 25 0l-1.7 3.4c-7.4-3.6-14.2-3.6-21.6 0z" fill="#D9862A" stroke="#9A5A10" stroke-linejoin="round"/>
+    <circle cx="12.5" cy="13.5" r="2.1" fill="#C23A1E"/><circle cx="19.5" cy="14" r="2.1" fill="#C23A1E"/><circle cx="16" cy="20.5" r="1.9" fill="#C23A1E"/>
+  </symbol>
+  <symbol id="i-factory" viewBox="0 0 32 32">
+    <path d="M2 28V14l7 4v-4l7 4v-4l7 4V6h5v22z" fill="#A4A9BA" stroke="#454A5E" stroke-linejoin="round"/>
+    <rect x="5" y="21" width="3" height="3" fill="#FFE08A"/><rect x="11" y="21" width="3" height="3" fill="#FFE08A"/><rect x="17" y="21" width="3" height="3" fill="#FFE08A"/>
+    <path d="M24.5 4.5c-.4-2.2 1.6-3.6 3.8-2.6" fill="none" stroke="#A4A9BA" stroke-width="1.6" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="i-gold" viewBox="0 0 32 32">
+    <path d="M2.5 25l5.5-12h16l5.5 12z" fill="#E9AE12" stroke="#6B4300" stroke-linejoin="round"/>
+    <path d="M8 13h16l-2.6 5.4H10.6z" fill="#FFE08A" stroke="#6B4300" stroke-linejoin="round"/>
+    <path d="M10 8.5l1.8-3M16 7.5V3.5M22 8.5l-1.8-3" stroke="#E9AE12" stroke-width="1.5" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="i-paper" viewBox="0 0 32 32">
+    <path d="M7 2.5h18v27H7z" fill="#fff" stroke="#5B6175"/>
+    <path d="M10.5 6.5h11" stroke="#2A2A33" stroke-width="1.6"/><path d="M12.5 9.5h7" stroke="#2A2A33"/>
+    <path d="M10 13h12M10 15.5h12M10 18h12M10 20.5h12M10 23h8" stroke="#8C93A8"/>
+  </symbol>
+  <symbol id="i-clock" viewBox="0 0 32 32">
+    <circle cx="16" cy="16" r="13" fill="#fff" stroke="#173F86" stroke-width="2"/>
+    <circle cx="16" cy="16" r="10.4" fill="#EEF2FA"/>
+    <path d="M16 8.5V16l5 3" fill="none" stroke="#2A2A33" stroke-width="2" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="i-award" viewBox="0 0 32 32">
+    <path d="M9 3.5h14v7.5a7 7 0 0 1-14 0z" fill="url(#g-coin)" stroke="#8A5A00"/>
+    <path d="M9 5.5H4.2c0 4 2.2 7 5.6 7.4M23 5.5h4.8c0 4-2.2 7-5.6 7.4" fill="none" stroke="#8A5A00" stroke-width="1.4"/>
+    <path d="M14 17.5h4v4.5h-4z" fill="#D9A21A" stroke="#8A5A00"/>
+    <rect x="9.5" y="22" width="13" height="5.5" rx="1" fill="#6E4A1E" stroke="#3A2400"/>
+  </symbol>
+  <symbol id="i-cal" viewBox="0 0 32 32">
+    <rect x="3" y="5" width="26" height="24" rx="2" fill="#fff" stroke="#5B6175"/>
+    <path d="M3 7a2 2 0 0 1 2-2h22a2 2 0 0 1 2 2v5H3z" fill="url(#g-red)" stroke="#7A1410"/>
+    <path d="M9 3v5M23 3v5" stroke="#454A5E" stroke-width="2" stroke-linecap="round"/>
+    <text x="16" y="25.5" text-anchor="middle" font-family="'Trebuchet MS', Tahoma, sans-serif" font-weight="700" font-size="11" fill="#2A2A33">21</text>
+  </symbol>
+  <symbol id="i-pie" viewBox="0 0 32 32">
+    <path d="M3 17v4c0 4.4 5.8 8 13 8s13-3.6 13-8v-4" fill="#5A0F7A" stroke="#2A0040"/>
+    <ellipse cx="16" cy="17" rx="13" ry="8" fill="#FF33FF" stroke="#7A007A"/>
+    <path d="M16 17L29 17A13 8 0 1 1 22.5 10.1z" fill="#3355FF" stroke="#001A80"/>
+  </symbol>
+  <symbol id="i-quantum" viewBox="0 0 32 32">
+    <g fill="none" stroke="#2155B8" stroke-width="1.4"><ellipse cx="16" cy="16" rx="14" ry="5.2"/><ellipse cx="16" cy="16" rx="14" ry="5.2" transform="rotate(60 16 16)"/><ellipse cx="16" cy="16" rx="14" ry="5.2" transform="rotate(120 16 16)"/></g>
+    <circle cx="16" cy="16" r="4.6" fill="url(#g-coin)" stroke="#8A5A00"/>
+    <circle cx="30" cy="16" r="1.6" fill="#3BD23B" stroke="#1E6B10" stroke-width=".5"/><circle cx="9" cy="3.9" r="1.6" fill="#F2B51C" stroke="#8A5A00" stroke-width=".5"/><circle cx="9" cy="28.1" r="1.6" fill="#C23A1E" stroke="#7A1410" stroke-width=".5"/>
+  </symbol>
+  <symbol id="i-lock" viewBox="0 0 16 16">
+    <path d="M5 7.5V5.2a3 3 0 0 1 6 0v2.3" fill="none" stroke="#5E6070" stroke-width="1.6"/>
+    <rect x="3.5" y="7" width="9" height="7.5" rx="1" fill="url(#g-folder)" stroke="#8A5A00"/>
+    <rect x="7.3" y="9.3" width="1.4" height="3" fill="#8A5A00"/>
+  </symbol>
+</svg>
+
+<div class="desktop" aria-label="Desktop">
+  <div class="wallpaper" aria-hidden="true"><div class="wp wp-0"></div><div class="wp wp-1"></div><div class="wp wp-2"></div><div class="wp wp-3"></div><div class="wp wp-4"></div><div class="wp wp-5"></div><div class="wp wp-6"></div></div>
+  <ul class="desk-icons">
+    <li><button class="desk-icon" data-act="restore" type="button"><svg aria-hidden="true"><use href="#i-coin"/></svg><span>BC Core</span></button></li>
+    <li><button class="desk-icon" data-act="plan" type="button"><svg aria-hidden="true"><use href="#i-doc"/></svg><span>genesis-plan.txt</span></button></li>
+    <li><button class="desk-icon" data-act="goto" data-to="#passport" type="button"><svg aria-hidden="true"><use href="#i-passport"/></svg><span>Mining Passport</span></button></li>
+  </ul>
+</div>
+
+<main class="win app" id="app">
+  <header class="chrome">
+    <div class="titlebar">
+      <svg class="ico" aria-hidden="true"><use href="#i-coin"/></svg>
+      <p class="title"><span>$BC - BC Core v0.1.0</span> <small>· <span data-live="era-title">Era I - Genesis</span> · testnet</small></p>
+      <div class="capbtns">
+        <button class="capbtn" type="button" data-act="minimize" aria-label="Minimize"><svg viewBox="0 0 11 11"><path d="M1.5 9.2h6"/></svg></button>
+        <button class="capbtn" type="button" data-act="maximize" aria-label="Maximize"><svg viewBox="0 0 11 11"><path d="M1.2 1.6h8.6v8H1.2zM1.2 2.8h8.6"/></svg></button>
+        <button class="capbtn close" type="button" data-act="close" aria-label="Close"><svg viewBox="0 0 11 11"><path d="M2 2l7 7M9 2L2 9"/></svg></button>
+      </div>
+    </div>
+    <ul class="menubar" role="menubar">
+      <li>
+        <button class="menu-title" type="button" aria-haspopup="true" aria-expanded="false" data-menu="file"><u class="ak">F</u>ile</button>
+        <ul class="menu" id="menu-file" hidden>
+          <li><button type="button" data-act="passport"><span class="chk"></span>Save Mining Passport…<span class="kbd">Ctrl+S</span></button></li>
+          <li><button type="button" data-act="plan"><span class="chk"></span>Open genesis-plan.txt</button></li>
+          <li><hr></li>
+          <li><button type="button" data-act="reset"><span class="chk"></span>Reset Testnet Wallet…</button></li>
+          <li><button type="button" data-act="close"><span class="chk"></span>Exit</button></li>
+        </ul>
+      </li>
+      <li>
+        <button class="menu-title" type="button" aria-haspopup="true" aria-expanded="false" data-menu="options"><u class="ak">O</u>ptions</button>
+        <ul class="menu" id="menu-options" hidden>
+          <li><button type="button" data-act="mine"><span class="chk" data-live="gen-check"></span>Generate Coins</button></li>
+          <li><button type="button" data-act="skip"><span class="chk"></span>Skip to Next Halving</button></li>
+          <li><button type="button" data-act="new-address"><span class="chk"></span>Change Your Address…</button></li>
+          <li><hr></li>
+          <li><button type="button" data-act="sound"><span class="chk" data-live="sound-check"></span>Sounds</button></li>
+        </ul>
+      </li>
+      <li>
+        <button class="menu-title" type="button" aria-haspopup="true" aria-expanded="false" data-menu="help"><u class="ak">H</u>elp</button>
+        <ul class="menu" id="menu-help" hidden>
+          <li><button type="button" data-act="tip"><span class="chk"></span>Tip of the Day…</button></li>
+          <li><button type="button" data-act="plan"><span class="chk"></span>Genesis Plan</button></li>
+          <li><hr></li>
+          <li><button type="button" data-act="about"><span class="chk"></span>About BC Core…</button></li>
+        </ul>
+      </li>
+    </ul>
+  </header>
+
+  <div class="toolbar" role="toolbar" aria-label="Wallet">
+    <button class="tool" type="button" data-act="send"><svg aria-hidden="true"><use href="#i-send"/></svg><span><u class="ak">S</u>end Coins</span></button>
+    <button class="tool" type="button" data-act="book"><svg aria-hidden="true"><use href="#i-book"/></svg><span><u class="ak">A</u>ddress Book</span></button>
+    <button class="tool" type="button" data-act="faucet"><svg aria-hidden="true"><use href="#i-tap"/></svg><span><u class="ak">G</u>et Free Coins</span></button>
+    <button class="tool" type="button" data-act="connect" data-live="connect-tool" hidden><svg aria-hidden="true"><use href="#i-coin"/></svg><span data-live="connect-label">Connect Wallet</span></button>
+    <button class="tool" type="button" data-act="mine" aria-pressed="false"><svg aria-hidden="true"><use href="#i-pick" data-live="mine-icon"/></svg><span data-live="mine-label">Start <u class="ak">M</u>ining</span></button>
+  </div>
+
+  <div class="wallet">
+    <label class="row" for="addr"><span class="lbl">Your $BC Address:</span>
+      <input class="field addr" id="addr" readonly value="1BCcWdnU57yq4QHBNVPdScFB54JkPGu28" spellcheck="false"></label>
+    <button class="btn default" type="button" data-act="copy"><span><u class="ak">C</u>opy to Clipboard</span></button>
+    <span class="row"><span class="lbl">Balance:</span><output class="field num balance" data-live="balance">0.00</output></span>
+    <p class="meme"><b>1 $BC = 1 $BTC</b> <span>- a cultural meme, not a financial peg.</span></p>
+  </div>
+
+  <nav class="tabs" aria-label="Sections">
+    <a class="tab" href="#transactions" aria-current="true">All Transactions</a>
+    <a class="tab" href="#faucet">Faucet</a>
+    <a class="tab" href="#mining">Mining</a>
+    <a class="tab" href="#reflections">Reflections</a>
+    <a class="tab" href="#blocks">Blocks</a>
+    <a class="tab" href="#halving">Halving</a>
+    <a class="tab" href="#eras">Eras</a>
+    <a class="tab" href="#quantum">Next Chapter</a>
+    <a class="tab" href="#passport">Passport</a>
+    <a class="tab" href="#statistics">Statistics</a>
+    <a class="tab" href="#plan">Genesis Plan</a>
+  </nav>
+
+  <div class="pages">
+    <section class="page" id="transactions" aria-labelledby="h-welcome">
+      <header class="wiz">
+        <div>
+          <h1 id="h-welcome">Welcome to the beginning.</h1>
+          <p>Bitcoin changed the internet. Now experience the beginning again.</p>
+          <p class="slogan">21 Million Coins. 21 Weeks. 21-Day Halvings. 7 Eras. One Meme.</p>
+        </div>
+        <span class="coin-split" aria-hidden="true"><svg><use href="#i-coin"/></svg><svg><use href="#i-coin"/></svg></span>
+      </header>
+      <div class="facts">
+        <span class="row"><span class="lbl">Total supply</span><output class="field num">21,000,000 BC</output></span>
+        <span class="row"><span class="lbl">Current era</span><output class="field" data-live="era-name">Genesis</output></span>
+        <span class="row"><span class="lbl">Block reward</span><output class="field num" data-reward="block">50 BC</output></span>
+        <span class="row"><span class="lbl">Halving interval</span><output class="field num">21 days</output></span>
+        <span class="row" data-live="live" hidden><span class="lbl">$BC price</span><output class="field num" data-live="mkt-price">...</output></span>
+        <span class="row" data-live="live" hidden><span class="lbl">Market cap</span><output class="field num" data-live="mkt-cap">...</output></span>
+      </div>
+      <div class="halving-bar">
+        <span class="row"><span class="lbl">Next halving <small>(testnet)</small></span><output class="field num cd" data-live="countdown-short">block 21 · 1:24</output></span>
+        <button class="btn" type="button" data-act="skip"><span>Skip to next halving ⏩</span></button>
+        <span class="cta">
+          <button class="btn big default" type="button" data-act="mine"><span data-live="mine-cta">Start Mining $BC</span></button>
+          <button class="btn big" type="button" data-act="rigs"><span>Buy a Mining Rig</span></button>
+        </span>
+      </div>
+      <div class="infobar" role="note"><svg aria-hidden="true"><use href="#i-info"/></svg><span data-live="infobar">You are on <b>testnet</b>: the Genesis Season runs compressed (a block every 4 s, a halving every 21 blocks) and no real tokens move. Mainnet runs on Ethereum. Launch date: TBA.</span></div>
+      <div class="lv-wrap tx-wrap">
+        <table class="lv tx">
+          <thead><tr><th scope="col">Status</th><th scope="col">Date</th><th scope="col" class="desc">Description</th><th scope="col" class="r">Debit</th><th scope="col" class="r">Credit</th></tr></thead>
+          <tbody data-live="tx-rows">
+            <tr class="muted empty"><td colspan="5">No transactions yet. <a href="#rigs" data-act="rigs">Burn $BC for a mining rig</a> or <a href="#faucet" data-act="faucet">get <span data-reward="faucet">1</span> free $BC from the faucet</a>.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="cols after-tx">
+        <div>
+          <h3 class="sep">Strategic objectives</h3>
+          <div class="lv-wrap"><table class="lv">
+            <thead><tr><th scope="col">Objective</th><th scope="col">Mechanism</th></tr></thead>
+            <tbody>
+              <tr><td>User acquisition</td><td>Free $BC Faucet</td></tr>
+              <tr><td>Holder rewards</td><td>2% of every trade paid to holders in WBTC</td></tr>
+              <tr><td>Supply reduction</td><td>Every mining rig is paid for by burning $BC</td></tr>
+              <tr><td>User retention</td><td>Passive mining with rig NFTs</td></tr>
+              <tr><td>Community engagement</td><td>Rig upgrades and achievements</td></tr>
+              <tr><td>Recurring marketing</td><td>Halvings every 21 days</td></tr>
+              <tr><td>Brand differentiation</td><td>Bitcoin history and nostalgia</td></tr>
+              <tr><td>Controlled distribution</td><td>Fixed 5% mining reserve, 210 rigs</td></tr>
+              <tr><td>Transparency</td><td>One on-chain contract with no admin keys</td></tr>
+              <tr><td>Long-term relevance</td><td>147-day community roadmap</td></tr>
+            </tbody>
+          </table></div>
+        </div>
+        <div>
+          <h3 class="sep">How it fits together</h3>
+          <ol class="flow" data-reveal>
+            <li><b>New community members</b><span>Organic discovery</span></li>
+            <li><b>$BC Faucet</b><span>One free coin a day</span></li>
+            <li><b>Hold $BC</b><span>From 2,100 $BC, WBTC arrives automatically</span></li>
+            <li><b>Burn for a rig</b><span>The supply shrinks with every rig</span></li>
+            <li><b>Mine &amp; upgrade</b><span>A share of every block, claimable any time</span></li>
+            <li><b>Halving Events</b><span>A new historical era and community exposure that brings in new members</span></li>
+          </ol>
+          <p>The faucet introduces people to $BC without an investment. Holding $BC pays you in WBTC from the first trade. Burning $BC for a rig puts you on the mining network, upgrades give you goals, and halvings bring new content and events. Every rig sold makes $BC scarcer.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="page" id="faucet" aria-labelledby="h-faucet">
+      <header class="wiz">
+        <div>
+          <h2 id="h-faucet">The $BC Faucet</h2>
+          <p>Inspired by the original Bitcoin Faucet, which gave away free Bitcoin to encourage adoption. One free $BC per person per day, and only one coin is released each hour across the whole network.</p>
+        </div>
+        <svg class="wiz-ico" aria-hidden="true"><use href="#i-tap"/></svg>
+      </header>
+      <div class="cols">
+        <fieldset class="group faucet-form">
+          <legend>Get free coins <small>(testnet)</small></legend>
+          <p class="big-line">Get <span data-reward="faucet">1</span> free $BC!</p>
+          <p class="note">An experiment in distributing internet money.</p>
+          <label class="stack" for="f-addr"><span>Your receiving address:</span><input class="field" id="f-addr" readonly spellcheck="false" data-live="addr-mirror" value="1BCcWdnU57yq4QHBNVPdScFB54JkPGu28"></label>
+          <div class="captcha" data-live="captcha-box">
+            <label for="f-cap">Type the characters you see:</label>
+            <div class="cap-row">
+              <canvas width="168" height="46" data-live="captcha" aria-hidden="true"></canvas>
+              <span class="vh" data-live="captcha-text"></span>
+              <button class="btn" type="button" data-act="captcha-new" aria-label="Show a new code"><span>New code</span></button>
+            </div>
+            <input class="field" id="f-cap" autocomplete="off" autocapitalize="characters" maxlength="5" spellcheck="false">
+          </div>
+          <button class="btn big default" type="button" data-act="claim"><span>Get Some Coins!</span></button>
+          <p class="msg" data-live="faucet-msg" role="status"></p>
+          <div class="fields two">
+            <span class="row"><span class="lbl">Coins left today</span><output class="field num" data-live="claims-left">24 / 24</output></span>
+            <span class="row"><span class="lbl">Daily reward budget</span><output class="field num" data-live="faucet-budget">24 BC</output></span>
+            <span class="row"><span class="lbl">Next coin released in</span><output class="field num" data-live="faucet-next">60:00</output></span>
+            <span class="row"><span class="lbl">Per person</span><output class="field num">1 BC / 24 h</output></span>
+          </div>
+          <p class="note">No purchase required. One $BC per person every 24 hours, one claim per hour network-wide.</p>
+        </fieldset>
+        <fieldset class="group">
+          <legend>How a claim is processed</legend>
+          <ol class="checklist" data-live="claim-steps">
+            <li>Connect wallet</li>
+            <li>Complete verification</li>
+            <li>Check claim eligibility <em>(claimed in the last 24 hours? Rejected.)</em></li>
+            <li>Check this hour's coin <em>(already claimed this hour? Rejected.)</em></li>
+            <li>Credit 1 $BC</li>
+            <li>Show in All Transactions</li>
+          </ol>
+          <p>The faucet uses a server-side reward system rather than letting the website send tokens without validation. When a claim comes in, the backend verifies the wallet signature, checks the previous claim timestamp, confirms that this hour's coin is still available and evaluates possible bot activity.</p>
+          <p>Once approved, 1 $BC is credited to you. Each person can claim once every 24 hours, and the whole network releases a single coin per hour. Every faucet coin counts toward the 2,100 $BC that start your WBTC rewards and buy your first rig; for a mining rig, head to the <a href="#rigs" data-act="rigs">Rig Shop</a>.</p>
+        </fieldset>
+      </div>
+      <div class="cols">
+        <div>
+          <h3 class="sep">Operating parameters</h3>
+          <div class="lv-wrap"><table class="lv">
+            <thead><tr><th scope="col">Parameter</th><th scope="col" class="r">Setting</th></tr></thead>
+            <tbody>
+              <tr><td>Reward</td><td class="r">1 BC</td></tr>
+              <tr><td>Claim interval per person</td><td class="r">24 hours</td></tr>
+              <tr><td>Network-wide release</td><td class="r">One claim per hour</td></tr>
+              <tr><td>Maximum daily claims</td><td class="r">24</td></tr>
+              <tr><td>Maximum daily distribution</td><td class="r">24 BC</td></tr>
+              <tr><td>Faucet reserve</td><td class="r">3,528 BC, set aside from supply</td></tr>
+              <tr><td>Operating period</td><td class="r">147 days</td></tr>
+              <tr><td>Purchase required</td><td class="r">No</td></tr>
+            </tbody>
+          </table></div>
+        </div>
+        <div>
+          <h3 class="sep">Anti-bot strategy</h3>
+          <div class="lv-wrap"><table class="lv">
+            <thead><tr><th scope="col">Protection</th><th scope="col">Purpose</th></tr></thead>
+            <tbody>
+              <tr><td>Wallet signature</td><td>Prove control of the receiving wallet</td></tr>
+              <tr><td>CAPTCHA</td><td>Reduce automated submissions</td></tr>
+              <tr><td>Rate limiting</td><td>Prevent excessive requests</td></tr>
+              <tr><td>Account risk scoring</td><td>Detect suspicious activity</td></tr>
+              <tr><td>Duplicate claim checks</td><td>Prevent repeated payouts</td></tr>
+              <tr><td>Wallet activity analysis</td><td>Identify possible wallet farming</td></tr>
+              <tr><td>Manual review</td><td>Investigate suspicious claims</td></tr>
+              <tr><td>One coin per hour</td><td>Hard cap of 24 BC a day, whatever the demand</td></tr>
+            </tbody>
+          </table></div>
+          <p class="note">A wallet signature alone doesn't prove every wallet is a different person, so the fixed hourly release is the backstop: the faucet can never give out more than one coin an hour.</p>
+        </div>
+      </div>
+      <h3 class="sep">Faucet budget: maximum daily distribution by era</h3>
+      <div class="bars" data-reveal>
+        <div class="bar"><span>Genesis</span><div class="pb" style="--v:100%"><i></i></div><b>24 BC</b></div>
+        <div class="bar"><span>The Faucet</span><div class="pb" style="--v:100%"><i></i></div><b>24 BC</b></div>
+        <div class="bar"><span>Pizza Day</span><div class="pb" style="--v:100%"><i></i></div><b>24 BC</b></div>
+        <div class="bar"><span>GPU Revolution</span><div class="pb" style="--v:100%"><i></i></div><b>24 BC</b></div>
+        <div class="bar"><span>Industrial Mining</span><div class="pb" style="--v:100%"><i></i></div><b>24 BC</b></div>
+        <div class="bar"><span>Digital Gold</span><div class="pb" style="--v:100%"><i></i></div><b>24 BC</b></div>
+        <div class="bar"><span>Satoshi Era</span><div class="pb" style="--v:100%"><i></i></div><b>24 BC</b></div>
+      </div>
+      <div class="fields two narrow">
+        <span class="row"><span class="lbl">Allocated reserve</span><output class="field num" data-count="3528" data-suffix=" BC">3,528 BC</output></span>
+        <span class="row"><span class="lbl">Maximum distribution</span><output class="field num" data-count="3528" data-suffix=" BC">3,528 BC</output></span>
+      </div>
+      <p>The faucet keeps running for the full 21 weeks at the same pace in every era: 504 BC per era, 3,528 BC over the season. One coin an hour means it can never give out more than 24 BC in a day. A coin that nobody claims in its hour stays in the faucet reserve; it never tops up the next hour.</p>
+      <h3 class="sep">Ways into $BC</h3>
+      <div class="lv-wrap"><table class="lv">
+        <thead><tr><th scope="col">Way in</th><th scope="col">What you get</th></tr></thead>
+        <tbody>
+          <tr><td>Claim from the faucet</td><td>1 free $BC a day</td></tr>
+          <tr><td>Buy $BC on Uniswap (BC/WBTC pool)</td><td>$BC in your wallet</td></tr>
+          <tr><td>Hold 2,100 $BC or more</td><td>WBTC from every trade, sent automatically</td></tr>
+          <tr><td>Burn $BC for a rig</td><td>A rig NFT that mines the 5% reserve</td></tr>
+          <tr><td>Upgrade the rig</td><td>Up to 2× mining power</td></tr>
+          <tr><td>Claim</td><td>Your mined $BC, any time</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section class="page" id="mining" aria-labelledby="h-mining">
+      <header class="wiz">
+        <div>
+          <h2 id="h-mining">$BC Mining Network</h2>
+          <p>Burn $BC to buy a mining rig, collect your share of every block and upgrade your hardware as the network evolves. Unlike proof-of-work, $BC mining needs no computational work: 5% of the supply sits in a mining contract and is released to rig owners on a fixed halving schedule.</p>
+        </div>
+        <svg class="wiz-ico" aria-hidden="true"><use href="#i-pick"/></svg>
+      </header>
+      <div class="cols miner">
+        <div class="win console">
+          <div class="titlebar"><svg class="ico" aria-hidden="true"><use href="#i-cpu"/></svg><p class="title">bcminer.exe - BC Core v0.1.0</p></div>
+          <div class="console-body" data-live="console">
+            <p class="con-head"><span>BC CORE v0.1.0</span><span data-live="miner-state">○ STANDBY</span></p>
+            <p>&gt; BC Core v0.1.0 initialized.</p>
+            <p>&gt; Network connection established.</p>
+            <p>&gt; Waiting for miner...</p>
+          </div>
+        </div>
+        <div class="miner-side">
+          <div class="fields two">
+            <span class="row"><span class="lbl">Personal hashrate</span><output class="field num" data-live="my-hash">0.00 KH/s</output></span>
+            <span class="row"><span class="lbl">Network hashrate</span><output class="field num" data-live="net-hash">2.10 MH/s</output></span>
+            <span class="row"><span class="lbl">Block height</span><output class="field num" data-live="height">#0</output></span>
+            <span class="row"><span class="lbl">Block reward</span><output class="field num" data-reward="block">50 BC</output></span>
+            <span class="row"><span class="lbl">Rigs online</span><output class="field num" data-live="miners">150 / 210</output></span>
+            <span class="row"><span class="lbl">Mining hardware</span><output class="field" data-live="hardware">No rig yet</output></span>
+          </div>
+          <figure class="tm">
+            <figcaption>Network hashrate history <span data-live="tm-cap">· you: 0.00 KH/s</span></figcaption>
+            <svg viewBox="0 0 300 96" preserveAspectRatio="none" data-live="tm-graph" role="img" aria-label="Network hashrate over the last 30 blocks"></svg>
+          </figure>
+          <div class="miner-btns">
+            <button class="btn big default" type="button" data-act="mine"><span data-live="mine-cta-2">Start Mining</span></button>
+            <button class="btn big" type="button" data-act="rigs"><span>Rig Shop</span></button>
+            <span class="note" data-live="mine-note">Testnet demonstration with test coins. You need a rig to mine: burn $BC for one in the Rig Shop below.</span>
+          </div>
+        </div>
+      </div>
+      <div class="cols">
+        <div>
+          <h3 class="sep">Operating parameters</h3>
+          <div class="lv-wrap"><table class="lv">
+            <thead><tr><th scope="col">Parameter</th><th scope="col" class="r">Contract setting</th></tr></thead>
+            <tbody>
+              <tr><td>Mining reserve</td><td class="r">1,050,000 BC (5% of supply)</td></tr>
+              <tr><td>Initial block reward</td><td class="r">50 BC</td></tr>
+              <tr><td>Blocks per day</td><td class="r">500</td></tr>
+              <tr><td>Halving interval</td><td class="r">21 days</td></tr>
+              <tr><td>Mined in the first 21 days</td><td class="r">525,000 BC</td></tr>
+              <tr><td>Rigs that can ever exist</td><td class="r">210</td></tr>
+              <tr><td>Rig release</td><td class="r">30 a day, all 210 by day 7</td></tr>
+              <tr><td>Rigs one wallet can buy</td><td class="r">3</td></tr>
+              <tr><td>Maximum hardware multiplier</td><td class="r">2×</td></tr>
+              <tr><td>Rig price</td><td class="r">Paid in $BC, 100% burned</td></tr>
+              <tr><td>Mining</td><td class="r">Passive, claim any time</td></tr>
+            </tbody>
+          </table></div>
+        </div>
+        <div>
+          <h3 class="sep">How mining operates</h3>
+          <p>You connect a wallet and burn $BC for a rig. The rig is an NFT with a fixed mining power. From that moment it mines on its own: there are no sessions to start and nothing to keep open. The mining contract releases every block's reward and splits it over all rigs by mining power:</p>
+          <p class="formula" aria-label="R i equals B times H i divided by H network"><var>R<sub>i</sub></var> = <var>B</var> × <span class="frac"><span><var>H<sub>i</sub></var></span><span><var>H<sub>network</sub></var></span></span></p>
+          <div class="lv-wrap"><table class="lv">
+            <thead><tr><th scope="col">Variable</th><th scope="col">Meaning</th></tr></thead>
+            <tbody>
+              <tr><td><var>R<sub>i</sub></var></td><td>Individual mining reward</td></tr>
+              <tr><td><var>B</var></td><td>Current block reward</td></tr>
+              <tr><td><var>H<sub>i</sub></var></td><td>Individual virtual hashrate</td></tr>
+              <tr><td><var>H<sub>network</sub></var></td><td>Combined active virtual hashrate</td></tr>
+            </tbody>
+          </table></div>
+          <p class="note">With all 210 rigs online as Mining Farms, a 50 BC block gives each 0.238 BC. The network pays the same total reward whether 10 or 210 rigs are online, so fewer rigs means a bigger share each.</p>
+        </div>
+      </div>
+      <h3 class="sep">Mining reward simulator</h3>
+      <fieldset class="group sim" data-live="sim">
+        <legend>Personal mining reward calculator</legend>
+        <div class="sim-grid">
+          <label class="stack"><span>Current mining era</span>
+            <select class="field" data-sim="era">
+              <option value="0">Genesis - 50 BC/block</option><option value="1">The Faucet - 25 BC/block</option><option value="2">Pizza Day - 12.5 BC/block</option><option value="3">GPU Revolution - 6.25 BC/block</option><option value="4">Industrial Mining - 3.125 BC/block</option><option value="5">Digital Gold - 1.5625 BC/block</option><option value="6">Satoshi Era - 0.78125 BC/block</option>
+            </select></label>
+          <label class="stack"><span>Your mining hardware</span>
+            <select class="field" data-sim="power">
+              <option value="1">CPU - 1×</option><option value="1.25">GPU - 1.25×</option><option value="1.5">FPGA - 1.5×</option><option value="1.75">ASIC - 1.75×</option><option value="2">Mining Farm - 2×</option>
+            </select></label>
+          <label class="stack"><span>Rigs online <b data-sim-out="miners">150 of 210</b></span><input class="track" type="range" min="1" max="210" step="1" value="150" data-sim="miners"></label>
+          <label class="stack"><span>Average power of other rigs <b data-sim-out="avg">1.50×</b></span><input class="track" type="range" min="1" max="2" step="0.25" value="1.5" data-sim="avg"></label>
+        </div>
+        <div class="fields four">
+          <span class="row"><span class="lbl">Your share of the network</span><output class="field num" data-sim-out="share">0.45%</output></span>
+          <span class="row"><span class="lbl">Your reward per block</span><output class="field num" data-sim-out="block">0.2227 BC</output></span>
+          <span class="row"><span class="lbl">Your reward per day</span><output class="field num" data-sim-out="day">111.4 BC</output></span>
+          <span class="row"><span class="lbl">Your reward per week</span><output class="field num" data-sim-out="week">780 BC</output></span>
+          <span class="row"><span class="lbl">Total daily network rewards</span><output class="field num" data-sim-out="net">25,000 BC</output></span>
+          <span class="row"><span class="lbl">Rig burn cost</span><output class="field num" data-sim-out="cost">2,100 BC</output></span>
+          <span class="row"><span class="lbl">Mined from this era onward</span><output class="field num" data-sim-out="life">4,677 BC</output></span>
+          <span class="row"><span class="lbl">Return on the burn</span><output class="field num" data-sim-out="ret">2.23×</output></span>
+        </div>
+        <h4>The same rig at different market caps</h4>
+        <div class="lv-wrap"><table class="lv">
+          <thead><tr><th scope="col">Market cap</th><th scope="col" class="r">1 $BC</th><th scope="col" class="r">Rig cost</th><th scope="col" class="r">Reward per day</th><th scope="col" class="r">From this era onward</th><th scope="col" class="r">Whole mining reserve</th></tr></thead>
+          <tbody data-sim-out="mcap"><tr><td>$100,000</td><td class="r">$0.00476</td><td class="r">$10.00</td><td class="r">$0.530</td><td class="r">$22.27</td><td class="r">$5,000</td></tr><tr><td>$1,000,000</td><td class="r">$0.0476</td><td class="r">$100</td><td class="r">$5.30</td><td class="r">$223</td><td class="r">$50,000</td></tr><tr><td>$10,000,000</td><td class="r">$0.476</td><td class="r">$1,000</td><td class="r">$53.03</td><td class="r">$2,227</td><td class="r">$500,000</td></tr><tr><td>$100,000,000</td><td class="r">$4.76</td><td class="r">$10,000</td><td class="r">$530</td><td class="r">$22,272</td><td class="r">$5,000,000</td></tr></tbody>
+        </table></div>
+        <p class="note">Illustrative estimates. Rewards per day assume no halving during the period. "From this era onward" is everything left to mine from the start of the chosen era, assuming the network and the $BC price stay where you set them. In $BC terms the result does not depend on market cap: you burn a fixed amount and mine a share of a fixed pool.</p>
+      </fieldset>
+      <h3 class="sep" id="rigs">Rig Shop: burn $BC to mine</h3>
+      <div class="fields two" data-sim-only>
+        <span class="row"><span class="lbl">Your balance</span><output class="field num"><span data-live="balance">0.00</span> BC</output></span>
+        <span class="row"><span class="lbl">You have burned</span><output class="field num" data-live="burned">0 BC</output></span>
+      </div>
+      <fieldset class="group" id="live" data-live="live" hidden>
+        <legend>Your mining rigs</legend>
+        <div class="fields four">
+          <span class="row"><span class="lbl">Wallet</span><output class="field" data-live="lv-wallet">Not connected</output></span>
+          <span class="row"><span class="lbl">Your $BC</span><output class="field num" data-live="lv-balance">0.00 BC</output></span>
+          <span class="row"><span class="lbl">Your mining power</span><output class="field num" data-live="lv-power">0.00×</output></span>
+          <span class="row"><span class="lbl">Ready to claim</span><output class="field num" data-live="lv-pending">0.00 BC</output></span>
+          <span class="row"><span class="lbl">Rigs sold</span><output class="field num" data-live="lv-rigs">0 / 210</output></span>
+          <span class="row"><span class="lbl">Burned for rigs</span><output class="field num" data-live="lv-burned">0 BC</output></span>
+          <span class="row"><span class="lbl">Mined per day now</span><output class="field num" data-live="lv-rate">25,000 BC</output></span>
+          <span class="row"><span class="lbl">Mined so far</span><output class="field num" data-live="lv-mined">0 BC</output></span>
+          <span class="row"><span class="lbl">Claimed by miners</span><output class="field num" data-live="lv-claimed">0 BC</output></span>
+          <span class="row"><span class="lbl">$BC price</span><output class="field num" data-live="mkt-price">...</output></span>
+          <span class="row"><span class="lbl">Market cap</span><output class="field num" data-live="mkt-cap">...</output></span>
+          <span class="row"><span class="lbl">Your WBTC earned</span><output class="field num" data-live="lv-wbtc">0.00000000</output></span>
+        </div>
+        <p class="cta"><button class="btn big default" type="button" data-act="connect" data-live="lv-connect"><span>Connect Wallet</span></button> <button class="btn big" type="button" data-act="connect-qr" data-live="lv-connect"><span>Phone wallet</span></button> <button class="btn big" type="button" data-act="live-claim-all" data-live="lv-claim-all" hidden><span>Claim all mined $BC</span></button> <a class="btn big" data-live="lv-buy" hidden target="_blank" rel="noopener"><span>Buy $BC</span></a></p>
+        <p class="msg" data-live="lv-msg" role="status"></p>
+        <div class="lv-wrap" data-live="lv-rig-wrap" hidden><table class="lv">
+          <thead><tr><th scope="col">Rig</th><th scope="col">Hardware</th><th scope="col" class="r">Power</th><th scope="col" class="r">Ready to claim</th><th scope="col">Claim</th><th scope="col">Upgrade</th></tr></thead>
+          <tbody data-live="lv-rig-rows"></tbody>
+        </table></div>
+        <p class="note">Every rig is an NFT in your wallet and mines on its own. Claim whenever you like: unclaimed $BC stays on the rig. Buy up to 3 rigs per wallet from the table below, or upgrade one by burning the difference.</p>
+      </fieldset>
+      <div class="lv-wrap"><table class="lv hw" data-live="hw-table">
+        <thead><tr><th scope="col">Level</th><th scope="col">Hardware</th><th scope="col" class="r">Power</th><th scope="col" class="r">Burn cost</th><th scope="col" data-live="hw-head">Your rig <small>(testnet)</small></th></tr></thead>
+        <tbody>
+          <tr data-hw="0"><td>01 · 2009</td><td><span class="ico-cell"><svg aria-hidden="true"><use href="#i-cpu"/></svg><span><b>CPU Miner</b><span class="hw-desc"><br>The original mining experience.</span></span></span></td><td class="r">1.00×</td><td class="r">2,100 BC</td><td class="hw-state"></td></tr>
+          <tr data-hw="1"><td>02 · 2010</td><td><span class="ico-cell"><svg aria-hidden="true"><use href="#i-gpu"/></svg><span><b>GPU Miner</b><span class="hw-desc"><br>Graphics cards change everything.</span></span></span></td><td class="r">1.25×</td><td class="r">2,520 BC</td><td class="hw-state"></td></tr>
+          <tr data-hw="2"><td>03 · 2011</td><td><span class="ico-cell"><svg aria-hidden="true"><use href="#i-fpga"/></svg><span><b>FPGA Miner</b><span class="hw-desc"><br>Custom circuit boards.</span></span></span></td><td class="r">1.50×</td><td class="r">2,940 BC</td><td class="hw-state"></td></tr>
+          <tr data-hw="3"><td>04 · 2013</td><td><span class="ico-cell"><svg aria-hidden="true"><use href="#i-asic"/></svg><span><b>ASIC Miner</b><span class="hw-desc"><br>Chips built for one job.</span></span></span></td><td class="r">1.75×</td><td class="r">3,360 BC</td><td class="hw-state"></td></tr>
+          <tr data-hw="4"><td>05 · Industrial</td><td><span class="ico-cell"><svg aria-hidden="true"><use href="#i-farm"/></svg><span><b>Mining Farm</b><span class="hw-desc"><br>Rows of machines.</span></span></span></td><td class="r">2.00×</td><td class="r">3,780 BC</td><td class="hw-state"></td></tr>
+        </tbody>
+      </table></div>
+      <p class="note">The $BC you pay for a rig is sent to the burn address and leaves the supply for good. Prices never change. To upgrade, you burn only the difference between your rig and the next one. Only 210 rigs will ever exist: 30 can be bought before mining starts and 30 more open every day, so all 210 are out by day 7. Each wallet can buy up to 3. Once all 210 are out, new miners join by buying a rig from an existing holder, unclaimed coins included.</p>
+      <h3 class="sep">Mining operational rules</h3>
+      <div class="cols tight">
+        <p>Every rig is an NFT. Its mining power and its unclaimed $BC belong to the rig, not to the wallet: sell or transfer a rig and its unclaimed coins go with it. Each wallet can buy up to 3 rigs from the contract and can hold any number bought from other miners.</p>
+        <p>The mining contract has no owner and no admin keys. The schedule, the prices, the 210 rig limit, the daily rig release and the 3-rig wallet limit are fixed when it is deployed. If no rig is online when a block is released, that block's reward is burned.</p>
+      </div>
+    </section>
+
+    <section class="page" id="reflections" aria-labelledby="h-refl">
+      <header class="wiz">
+        <div>
+          <h2 id="h-refl">WBTC Reflections</h2>
+          <p>Every buy and sell of $BC carries a 2% tax. It is converted to WBTC and paid to every wallet holding 2,100 $BC or more, in proportion to the $BC it holds. It arrives in your wallet automatically: nothing to claim, no rig needed.</p>
+        </div>
+        <svg class="wiz-ico" aria-hidden="true"><use href="#i-gold"/></svg>
+      </header>
+      <fieldset class="group sim" data-live="refl">
+        <legend>WBTC reflections calculator</legend>
+        <div class="sim-grid">
+          <label class="stack"><span>Your $BC holdings</span><input class="field" type="number" min="0" step="1000" value="100000" data-refl="hold"></label>
+          <label class="stack"><span>Market cap</span>
+            <select class="field" data-refl="mcap">
+              <option value="100000">$100,000</option><option value="1000000" selected>$1,000,000</option><option value="10000000">$10,000,000</option><option value="100000000">$100,000,000</option>
+            </select></label>
+          <label class="stack"><span>Daily trading volume <b data-refl-out="vol">$255,000</b></span><input class="track" type="range" min="0" max="100" step="1" value="38" data-refl="vol"></label>
+          <label class="stack"><span>Bitcoin price (USD)</span><input class="field" type="number" min="1" step="1000" value="100000" data-refl="btc"></label>
+        </div>
+        <div class="fields four">
+          <span class="row"><span class="lbl">Your share of rewarded supply</span><output class="field num" data-refl-out="share">0.50%</output></span>
+          <span class="row"><span class="lbl">Value of your $BC</span><output class="field num" data-refl-out="value">$4,762</output></span>
+          <span class="row"><span class="lbl">WBTC paid to all holders per day</span><output class="field num" data-refl-out="pool">$5,100</output></span>
+          <span class="row"><span class="lbl">Your WBTC per day</span><output class="field num" data-refl-out="day">$25.56</output></span>
+          <span class="row"><span class="lbl">Your WBTC per week</span><output class="field num" data-refl-out="week">$179</output></span>
+          <span class="row"><span class="lbl">Your WBTC per 30 days</span><output class="field num" data-refl-out="month">$767</output></span>
+          <span class="row"><span class="lbl">In bitcoin, per 30 days</span><output class="field num" data-refl-out="btc">0.00767 WBTC</output></span>
+          <span class="row"><span class="lbl">Yearly, against your $BC value</span><output class="field num" data-refl-out="apr">196%</output></span>
+        </div>
+        <h4>Your holdings at different trading volumes</h4>
+        <div class="lv-wrap"><table class="lv">
+          <thead><tr><th scope="col">Daily volume</th><th scope="col" class="r">Paid to holders per day</th><th scope="col" class="r">You per day</th><th scope="col" class="r">You per 30 days</th><th scope="col" class="r">In bitcoin, 30 days</th></tr></thead>
+          <tbody data-refl-out="table"><tr><td>$50,000</td><td class="r">$1,000</td><td class="r">$5.01</td><td class="r">$150</td><td class="r">0.00150 WBTC</td></tr><tr><td>$250,000</td><td class="r">$5,000</td><td class="r">$25.06</td><td class="r">$752</td><td class="r">0.00752 WBTC</td></tr><tr><td>$1,000,000</td><td class="r">$20,000</td><td class="r">$100</td><td class="r">$3,008</td><td class="r">0.03008 WBTC</td></tr><tr><td>$5,000,000</td><td class="r">$100,000</td><td class="r">$501</td><td class="r">$15,038</td><td class="r">0.15038 WBTC</td></tr><tr><td>$20,000,000</td><td class="r">$400,000</td><td class="r">$2,005</td><td class="r">$60,150</td><td class="r">0.60150 WBTC</td></tr></tbody>
+        </table></div>
+        <p class="msg" data-refl-out="min" role="status"></p>
+        <p class="note">Illustrative estimates. They assume the trading volume, market cap and Bitcoin price stay where you set them. WBTC rewards start at 2,100 $BC, which is 0.01% of supply and also the price of a CPU Miner. The calculator counts every coin outside the mining contract as rewarded. Coins in the liquidity pool, in contracts and at the burn address earn nothing, so your real share is higher than shown, and every $BC burned for a rig makes it bigger still.</p>
+      </fieldset>
+      <div class="cols">
+        <div>
+          <h3 class="sep">How reflections work</h3>
+          <div class="lv-wrap"><table class="lv">
+            <thead><tr><th scope="col">Parameter</th><th scope="col" class="r">Setting</th></tr></thead>
+            <tbody>
+              <tr><td>Buy tax</td><td class="r">2%</td></tr>
+              <tr><td>Sell tax</td><td class="r">2%</td></tr>
+              <tr><td>Paid in</td><td class="r">WBTC</td></tr>
+              <tr><td>Paid to</td><td class="r">Wallets holding 2,100+ $BC, by balance</td></tr>
+              <tr><td>Rewards start at</td><td class="r">2,100 BC (0.01% of supply)</td></tr>
+              <tr><td>Liquidity pool</td><td class="r">BC / WBTC on Uniswap V2</td></tr>
+              <tr data-live="live" hidden><td>Pool liquidity now</td><td class="r" data-live="mkt-liq">...</td></tr>
+              <tr data-live="live" hidden><td>Wallets earning WBTC now</td><td class="r" data-live="mkt-holders">...</td></tr>
+              <tr data-live="live" hidden><td>WBTC paid to holders so far</td><td class="r" data-live="mkt-paid">...</td></tr>
+              <tr data-live="live" hidden><td>Bitcoin price now</td><td class="r" data-live="mkt-btc">...</td></tr>
+              <tr><td>Claim needed</td><td class="r">No, automatic</td></tr>
+              <tr><td>Rig needed</td><td class="r">No</td></tr>
+            </tbody>
+          </table></div>
+        </div>
+        <div>
+          <h3 class="sep">Two ways to earn</h3>
+          <p>Holding pays you in WBTC: real bitcoin on Ethereum, funded by trading, with no new $BC created. Mining pays you in $BC from the 5% mining reserve. You can do both at once, and the $BC your rig mines earns WBTC too.</p>
+          <p class="formula" aria-label="Your WBTC per day equals 2 percent of daily volume times your BC divided by rewarded supply">Your WBTC per day = 2% × daily volume × <span class="frac"><span>your $BC</span><span>rewarded supply</span></span></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="page" id="blocks" aria-labelledby="h-blocks">
+      <header class="wiz">
+        <div>
+          <h2 id="h-blocks">BC Block Explorer</h2>
+          <p data-live="ex-intro">Every virtual block has a number, a timestamp, a reward, the active mining power and a distribution record. The explorer keeps simulated blocks clearly apart from real on-chain token transfers.</p>
+        </div>
+        <svg class="wiz-ico" aria-hidden="true"><use href="#i-block"/></svg>
+      </header>
+      <div class="cols explorer">
+        <div>
+          <h3 class="sep" data-live="ex-title">Latest virtual blocks</h3>
+          <div class="lv-wrap"><table class="lv blocks">
+            <thead><tr><th scope="col">Height</th><th scope="col">Hash</th><th scope="col" class="r">Reward</th><th scope="col" class="r">Miners</th><th scope="col" class="r">Age</th></tr></thead>
+            <tbody data-live="blocks"><tr><td>#0</td><td class="hash">000000a1f3…</td><td class="r">-</td><td class="r">-</td><td class="r">now</td></tr></tbody>
+          </table></div>
+          <p class="note" data-live="ex-note">Virtual reward ledger - illustrative data, not blockchain transactions. Select a block to inspect it.</p>
+        </div>
+        <fieldset class="group">
+          <legend>Block details</legend>
+          <dl class="kv" data-live="block-detail">
+            <dt>Height</dt><dd>#0 (genesis)</dd>
+          </dl>
+        </fieldset>
+      </div>
+    </section>
+
+    <section class="page" id="halving" aria-labelledby="h-halving">
+      <header class="wiz">
+        <div>
+          <h2 id="h-halving">The 21-Day Halving</h2>
+          <p>Bitcoin halves about every four years. $BC halves every 21 days, so the community lives through six halvings in one season. Each one cuts emissions, opens a new chapter of history and gives everyone an event.</p>
+        </div>
+        <svg class="wiz-ico" aria-hidden="true"><use href="#i-halving"/></svg>
+      </header>
+      <fieldset class="group countdown">
+        <legend data-live="cd-title">The first $BC halving <small>(testnet)</small></legend>
+        <div class="cd-grid">
+          <div class="cd-boxes">
+            <span><b data-live="cd-blocks">21</b><small data-live="cd-u1">BLOCKS</small></span>
+            <span><b data-live="cd-min">01</b><small data-live="cd-u2">MINUTES</small></span>
+            <span><b data-live="cd-sec">24</b><small data-live="cd-u3">SECONDS</small></span>
+          </div>
+          <div class="cd-swap">
+            <span><small>Current reward</small><b data-reward="block">50 BC</b></span>
+            <svg aria-hidden="true" viewBox="0 0 32 32"><use href="#i-send"/></svg>
+            <span><small>Next reward</small><b class="next" data-reward="next">25 BC</b></span>
+          </div>
+          <div class="cd-text">
+            <p data-live="cd-line">The Genesis Era is coming to an end.</p>
+            <p><b>History is happening again.</b></p>
+            <button class="btn" type="button" data-act="skip"><span>Skip to next halving ⏩</span></button>
+          </div>
+        </div>
+        <p class="note" data-sim-only>Testnet halves every 21 blocks (84 seconds). On mainnet the same moment comes every 21 days, after 10,500 blocks.</p>
+      </fieldset>
+      <div class="cols">
+        <div>
+          <h3 class="sep">Halving schedule</h3>
+          <p class="note">Every era lasts exactly 21 days and holds 10,500 blocks. Each era mines half of what is left in the reserve.</p>
+          <div class="lv-wrap"><table class="lv" data-live="schedule">
+            <thead><tr><th scope="col">Era</th><th scope="col">Weeks</th><th scope="col" class="r">Block reward</th><th scope="col" class="r">Mined per day</th><th scope="col" class="r">Mined in era</th><th scope="col" class="r">Faucet reward</th></tr></thead>
+            <tbody>
+              <tr data-era="0"><td>Genesis</td><td>1-3</td><td class="r">50</td><td class="r">25,000</td><td class="r">525,000</td><td class="r">1</td></tr>
+              <tr data-era="1"><td>The Faucet</td><td>4-6</td><td class="r">25</td><td class="r">12,500</td><td class="r">262,500</td><td class="r">1</td></tr>
+              <tr data-era="2"><td>Pizza Day</td><td>7-9</td><td class="r">12.5</td><td class="r">6,250</td><td class="r">131,250</td><td class="r">1</td></tr>
+              <tr data-era="3"><td>GPU Revolution</td><td>10-12</td><td class="r">6.25</td><td class="r">3,125</td><td class="r">65,625</td><td class="r">1</td></tr>
+              <tr data-era="4"><td>Industrial Mining</td><td>13-15</td><td class="r">3.125</td><td class="r">1,562.5</td><td class="r">32,812.5</td><td class="r">1</td></tr>
+              <tr data-era="5"><td>Digital Gold</td><td>16-18</td><td class="r">1.5625</td><td class="r">781.25</td><td class="r">16,406.25</td><td class="r">1</td></tr>
+              <tr data-era="6"><td>Satoshi Era</td><td>19-21</td><td class="r">0.78125</td><td class="r">390.63</td><td class="r">8,203.13</td><td class="r">1</td></tr>
+            </tbody>
+          </table></div>
+        </div>
+        <div>
+          <h3 class="sep">Reward emissions over 147 days</h3>
+          <figure class="tm big">
+            <figcaption>BC per block · <span data-live="em-cap">testnet is on day 1</span></figcaption>
+            <svg viewBox="0 0 320 150" data-live="emissions" role="img" aria-label="Block reward steps down from 50 to 0.78125 BC over 147 days, halving every 21 days"></svg>
+          </figure>
+          <div class="fields four compact">
+            <span class="row"><span class="lbl">Initial block reward</span><output class="field num">50 BC</output></span>
+            <span class="row"><span class="lbl">Final block reward</span><output class="field num">0.78125 BC</output></span>
+            <span class="row"><span class="lbl">Halving events</span><output class="field num">6</output></span>
+            <span class="row"><span class="lbl">Emission reduction</span><output class="field num">98.44%</output></span>
+          </div>
+        </div>
+      </div>
+      <p class="note">A halving applies only to new mining rewards. The faucet stays at 1 BC in every era. It never touches $BC you already hold, your rigs or your unclaimed rewards. Rig prices stay the same in every era.</p>
+      <div class="cols">
+        <div>
+          <h3 class="sep">Technical operation</h3>
+          <ul class="tree" data-reveal>
+            <li><span class="node"><svg aria-hidden="true"><use href="#i-clock"/></svg>Official launch timestamp <small>(UTC)</small></span>
+              <ul><li><span class="node hot"><svg aria-hidden="true"><use href="#i-halving"/></svg><b>Halving Engine</b> <small>every 21 days</small></span>
+                <ul>
+                  <li><span class="node"><svg aria-hidden="true"><use href="#i-pick"/></svg>Mining <small>block reward ÷ 2</small></span></li>
+                  <li><span class="node"><svg aria-hidden="true"><use href="#i-tap"/></svg>Faucet <small>1 BC, unchanged</small></span></li>
+                  <li><span class="node"><svg aria-hidden="true"><use href="#i-coin"/></svg>Rig prices <small>unchanged</small></span></li>
+                  <li><span class="node"><svg aria-hidden="true"><use href="#i-cal"/></svg>Website <small>new era</small></span>
+                    <ul><li><span class="node"><svg aria-hidden="true"><use href="#i-pie"/></svg>Public statistics updated</span></li></ul></li>
+                </ul></li></ul></li>
+          </ul>
+          <p>The whole schedule is fixed in the mining contract before launch. The contract derives the current era from the launch timestamp and the number of elapsed 21-day periods: no manual intervention, no admin keys, and UTC everywhere so time zones never disagree. At the exact halving timestamp the block reward halves automatically and the website loads the next era's theme, statistics and achievements. Halvings continue after the seventh era until the whole reserve has been mined.</p>
+        </div>
+        <div>
+          <h3 class="sep">Halving marketing operations</h3>
+          <div class="lv-wrap"><table class="lv">
+            <thead><tr><th scope="col">Timing</th><th scope="col">Operational action</th></tr></thead>
+            <tbody>
+              <tr><td>7 days before</td><td>Announce the upcoming historical era</td></tr>
+              <tr><td>3 days before</td><td>Release historical Bitcoin content</td></tr>
+              <tr><td>1 day before</td><td>Reveal new achievements and website features</td></tr>
+              <tr><td>Halving day</td><td>Community livestream or X Space</td></tr>
+              <tr><td>Halving moment</td><td>Automatic reward reduction and era transition</td></tr>
+              <tr><td>1 day after</td><td>Publish updated distribution statistics</td></tr>
+              <tr><td>3 days after</td><td>Launch the new era's community challenge</td></tr>
+            </tbody>
+          </table></div>
+          <p class="note">Each halving gets its own seven-day cycle. The story is the history, the milestones and the new features - never a promised price increase.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="page" id="eras" aria-labelledby="h-eras">
+      <header class="wiz">
+        <div>
+          <h2 id="h-eras">The Seven Eras</h2>
+          <p>Each era has its own identity, content, community events and visual changes - watch the desktop behind this window change with every halving.</p>
+        </div>
+        <svg class="wiz-ico" aria-hidden="true"><use href="#i-cal"/></svg>
+      </header>
+      <ul class="tiles" data-live="era-tiles">
+        <li data-era="0"><svg aria-hidden="true"><use href="#i-news"/></svg><div><b>Era I - Genesis</b><small>Weeks 1-3 · 50 BC per block</small><p>The original website, the Rig Shop and the faucet open, the first rigs come online and Genesis Passports are issued. Half of the whole mining reserve is mined in this era.</p></div></li>
+        <li data-era="1"><svg aria-hidden="true"><use href="#i-tap"/></svg><div><b>Era II - The Faucet</b><small>Weeks 4-6 · 25 BC per block</small><p>Celebrate the first halving, publish distribution milestones and start community onboarding challenges.</p></div></li>
+        <li data-era="2"><svg aria-hidden="true"><use href="#i-pizza"/></svg><div><b>Era III - Pizza Day</b><small>Weeks 7-9 · 12.5 BC per block</small><p>Pizza giveaways, creative competitions and voluntary real-world $BC payment experiments.</p></div></li>
+        <li data-era="3"><svg aria-hidden="true"><use href="#i-gpu"/></svg><div><b>Era IV - GPU Revolution</b><small>Weeks 10-12 · 6.25 BC per block</small><p>Historical mining content, hardware customisation and community mining milestones.</p></div></li>
+        <li data-era="4"><svg aria-hidden="true"><use href="#i-factory"/></svg><div><b>Era V - Industrial Mining</b><small>Weeks 13-15 · 3.125 BC per block</small><p>Mining at industrial scale: rig upgrade milestones, advanced achievements and community development challenges.</p></div></li>
+        <li data-era="5"><svg aria-hidden="true"><use href="#i-gold"/></svg><div><b>Era VI - Digital Gold</b><small>Weeks 16-18 · 1.5625 BC per block</small><p>Public on-chain dashboards, historical Bitcoin milestones and the scarcity of the last coins.</p></div></li>
+        <li data-era="6"><svg aria-hidden="true"><use href="#i-paper"/></svg><div><b>Era VII - The Satoshi Era</b><small>Weeks 19-21 · 0.78125 BC per block</small><p>A final treasure hunt, commemorative passports, the closing ceremony and the next chapter: the quantum upgrade.</p></div></li>
+      </ul>
+      <h3 class="sep">Genesis Season - 147-day roadmap</h3>
+      <div class="lv-wrap gantt-wrap"><table class="lv gantt" data-reveal>
+        <thead><tr><th scope="col">Weeks after launch</th><th scope="col" class="g-axis"><span>0</span><span>3</span><span>6</span><span>9</span><span>12</span><span>15</span><span>18</span><span>21</span></th></tr></thead>
+        <tbody>
+          <tr><td>Genesis</td><td><span class="g-bar" style="--s:0;--l:3"></span></td></tr>
+          <tr><td>The Faucet</td><td><span class="g-bar" style="--s:3;--l:3"></span></td></tr>
+          <tr><td>Pizza Day</td><td><span class="g-bar" style="--s:6;--l:3"></span></td></tr>
+          <tr><td>GPU Revolution</td><td><span class="g-bar" style="--s:9;--l:3"></span></td></tr>
+          <tr><td>Industrial Mining</td><td><span class="g-bar" style="--s:12;--l:3"></span></td></tr>
+          <tr><td>Digital Gold</td><td><span class="g-bar" style="--s:15;--l:3"></span></td></tr>
+          <tr><td>Satoshi Era</td><td><span class="g-bar" style="--s:18;--l:3"></span></td></tr>
+          <tr class="g-cont"><td>Faucet &amp; Mining</td><td><span class="g-bar gray" style="--s:0;--l:21"></span></td></tr>
+          <tr class="g-halv"><td>Halvings</td><td><span class="g-dia" style="--s:3"></span><span class="g-dia" style="--s:6"></span><span class="g-dia" style="--s:9"></span><span class="g-dia" style="--s:12"></span><span class="g-dia" style="--s:15"></span><span class="g-dia" style="--s:18"></span></td></tr>
+        </tbody>
+      </table></div>
+      <div class="cols">
+        <div>
+          <h3 class="sep">Weekly community operations</h3>
+          <div class="lv-wrap"><table class="lv">
+            <thead><tr><th scope="col">Day</th><th scope="col">Activity</th></tr></thead>
+            <tbody>
+              <tr><td>Monday</td><td>Weekly network statistics</td></tr>
+              <tr><td>Tuesday</td><td>Bitcoin history content</td></tr>
+              <tr><td>Wednesday</td><td>Community creative challenge</td></tr>
+              <tr><td>Thursday</td><td>Development or ecosystem update</td></tr>
+              <tr><td>Friday</td><td>Community X Space</td></tr>
+              <tr><td>Saturday</td><td>Community event or puzzle</td></tr>
+              <tr><td>Sunday</td><td>Weekly recap and on-chain stats</td></tr>
+            </tbody>
+          </table></div>
+          <p class="note">Consistent communication without constant announcements about token price.</p>
+        </div>
+        <div>
+          <h3 class="sep">Community events</h3>
+          <div class="lv-wrap"><table class="lv">
+            <thead><tr><th scope="col">Event</th><th scope="col">When</th></tr></thead>
+            <tbody>
+              <tr><td>Halving events</td><td>Every 21 days</td></tr>
+              <tr><td>Satoshi treasure hunts</td><td>Across the season</td></tr>
+              <tr><td>Creative competitions</td><td>Weekly</td></tr>
+              <tr><td>Pizza Day events</td><td>Era III</td></tr>
+              <tr><td>Rig upgrade milestones</td><td>Era V</td></tr>
+              <tr><td>Quantum Day</td><td>Era VII</td></tr>
+              <tr><td>Final Genesis ceremony</td><td>Era VII</td></tr>
+            </tbody>
+          </table></div>
+          <p class="note">Rules and eligibility are announced before every event. The mining reserve is only ever paid to rig owners: all 1,050,000 BC is mined.</p>
+        </div>
+      </div>
+      <h3 class="sep">The $BC Forum</h3>
+      <p>A retro forum completes the picture: mining talk, technical support, memes, community proposals, Bitcoin history and announcements. Moderators handle spam, fraudulent links and impersonation, and reputation comes from useful contributions, not token holdings. It opens after the faucet and mining are stable.</p>
+    </section>
+
+    <section class="page" id="quantum" aria-labelledby="h-quantum">
+      <header class="wiz">
+        <div>
+          <h2 id="h-quantum">The Next Chapter: Quantum</h2>
+          <p>In 2009 Satoshi locked every coin to an elliptic-curve key. The next chapter of Bitcoin history is being written now: moving every coin to signatures that even a quantum computer cannot forge. $BC follows that story through the season, from Shor's algorithm in 1994 to the upgrade that will carry Bitcoin into its quantum era.</p>
+        </div>
+        <svg class="wiz-ico" aria-hidden="true"><use href="#i-quantum"/></svg>
+      </header>
+      <div class="cols">
+        <div>
+          <h3 class="sep">How it works</h3>
+          <ul class="tree" data-reveal>
+            <li><span class="node"><svg aria-hidden="true"><use href="#i-lock"/></svg>Your coins <small>locked to a public key</small></span>
+              <ul><li><span class="node"><svg aria-hidden="true"><use href="#i-send"/></svg>Spending <small>a signature proves you hold the private key</small></span>
+                <ul><li><span class="node hot"><svg aria-hidden="true"><use href="#i-quantum"/></svg><b>Quantum upgrade</b> <small>new address type</small></span>
+                  <ul>
+                    <li><span class="node"><svg aria-hidden="true"><use href="#i-paper"/></svg>Post-quantum signatures <small>lattice and hash based</small></span></li>
+                    <li><span class="node"><svg aria-hidden="true"><use href="#i-coin"/></svg>Coins move once <small>old address to new</small></span></li>
+                    <li><span class="node"><svg aria-hidden="true"><use href="#i-pick"/></svg>Mining <small>SHA-256, carries on</small></span></li>
+                  </ul></li></ul></li></ul></li>
+          </ul>
+          <p>A quantum computer runs a different kind of maths. Shor's algorithm lets a large one work backwards from a public key to its private key, which is the one thing elliptic-curve signatures rely on being impossible. The answer is a new kind of signature built on problems quantum computers have no shortcut for: lattices and hash functions. Bitcoin adds a new address type that accepts them, wallets move each coin across once, and the network carries on as before.</p>
+          <p>Mining is the strong part from day one. Proof of work runs on SHA-256, where a quantum computer only gains a square-root speed-up, so blocks, halvings and the 21 million cap all carry straight through.</p>
+        </div>
+        <div>
+          <h3 class="sep">Today's signature and the post-quantum one</h3>
+          <div class="lv-wrap"><table class="lv">
+            <thead><tr><th scope="col"></th><th scope="col">Bitcoin today</th><th scope="col">Post-quantum</th></tr></thead>
+            <tbody>
+              <tr><td>Scheme</td><td>Schnorr (Taproot)</td><td>ML-DSA-44</td></tr>
+              <tr><td>Built on</td><td>Elliptic curve secp256k1</td><td>Module lattices</td></tr>
+              <tr><td>Public key</td><td>32 bytes</td><td>1,312 bytes</td></tr>
+              <tr><td>Signature</td><td>64 bytes</td><td>2,420 bytes</td></tr>
+              <tr><td>Standard</td><td>BIP-340 (2020)</td><td>NIST FIPS 204 (2024)</td></tr>
+              <tr><td>Quantum resistant</td><td>No</td><td>Yes</td></tr>
+            </tbody>
+          </table></div>
+          <h3 class="sep">Signature size in bytes</h3>
+          <div class="lv-wrap"><table class="lv qsize" data-reveal>
+            <tbody>
+              <tr><td>ECDSA <small>(2009)</small></td><td class="r">72</td><td><span class="g-bar" style="--s:0;--w:0.92%"></span></td></tr>
+              <tr><td>Schnorr <small>(2021)</small></td><td class="r">64</td><td><span class="g-bar" style="--s:0;--w:0.81%"></span></td></tr>
+              <tr><td>FN-DSA-512 <small>(Falcon)</small></td><td class="r">666</td><td><span class="g-bar blue" style="--s:0;--w:8.5%"></span></td></tr>
+              <tr><td>ML-DSA-44 <small>(Dilithium)</small></td><td class="r">2,420</td><td><span class="g-bar blue" style="--s:0;--w:30.8%"></span></td></tr>
+              <tr><td>SLH-DSA-128s <small>(SPHINCS+)</small></td><td class="r">7,856</td><td><span class="g-bar blue" style="--s:0;--w:100%"></span></td></tr>
+            </tbody>
+          </table></div>
+          <p class="note">Bigger signatures mean more bytes per transaction, which is why the upgrade is designed with care: the new address type, the signature choice and the block space they use are settled together.</p>
+        </div>
+      </div>
+      <div class="cols">
+        <div>
+          <h3 class="sep">What a quantum computer touches</h3>
+          <div class="lv-wrap"><table class="lv">
+            <thead><tr><th scope="col">Part of Bitcoin</th><th scope="col">Quantum effect</th><th scope="col">Path</th></tr></thead>
+            <tbody>
+              <tr><td>Mining (SHA-256)</td><td>Square-root speed-up only</td><td>Carries on</td></tr>
+              <tr><td>21 million cap and halvings</td><td>None</td><td>Carries on</td></tr>
+              <tr><td>Unused hashed addresses</td><td>Public key stays hidden until the first spend</td><td>Move at leisure</td></tr>
+              <tr><td>Visible public keys (early 2009 coins, reused addresses, Taproot)</td><td>Key readable on-chain</td><td>Move first</td></tr>
+              <tr><td>Signatures (ECDSA, Schnorr)</td><td>Forgeable by Shor's algorithm</td><td>Post-quantum signatures</td></tr>
+            </tbody>
+          </table></div>
+        </div>
+        <div>
+          <h3 class="sep">The road to quantum-safe Bitcoin</h3>
+          <div class="lv-wrap"><table class="lv">
+            <thead><tr><th scope="col">When</th><th scope="col">Milestone</th></tr></thead>
+            <tbody>
+              <tr><td>1994</td><td>Peter Shor publishes the algorithm that breaks elliptic-curve keys on a quantum computer</td></tr>
+              <tr><td>2009</td><td>Bitcoin launches on ECDSA; the first coins pay straight to public keys</td></tr>
+              <tr><td>2016</td><td>NIST opens its post-quantum cryptography competition</td></tr>
+              <tr><td>2021</td><td>Taproot activates and brings Schnorr signatures</td></tr>
+              <tr><td>2024</td><td>BIP-360 proposes a quantum-resistant address type; NIST publishes FIPS 204 and 205</td></tr>
+              <tr><td>2025</td><td>A phased migration plan is proposed, now BIP-361</td></tr>
+              <tr><td>2026</td><td>BIP-360, renamed Pay-to-Merkle-Root (P2MR), joins the BIP repository</td></tr>
+              <tr><td>Next</td><td>Signature choice, soft fork activation, and wallets move coins to the new addresses</td></tr>
+            </tbody>
+          </table></div>
+        </div>
+      </div>
+      <h3 class="sep">The next chapter in the $BC season</h3>
+      <p>This chapter is part of the story $BC tells: Tuesday history posts follow the road from Shor's paper to the upgrade, the Satoshi Era closes the season by opening the next chapter, and Quantum Day brings the whole community together to explain, in plain words, how Bitcoin moves into its quantum era. History happened once in 2009. It is happening again.</p>
+    </section>
+
+    <section class="page" id="passport" aria-labelledby="h-passport">
+      <header class="wiz">
+        <div>
+          <h2 id="h-passport">The Mining Passport</h2>
+          <p>A permanent record of your Genesis Season: identity, recognition and collectibility beyond the value of mining rewards. History belongs to those who participate.</p>
+        </div>
+        <svg class="wiz-ico" aria-hidden="true"><use href="#i-passport"/></svg>
+      </header>
+      <div class="cols passport-cols">
+        <div class="win props" data-live="passport">
+          <div class="titlebar"><svg class="ico" aria-hidden="true"><use href="#i-passport"/></svg><p class="title">Mining Passport Properties</p></div>
+          <div class="props-tabs"><span class="tab" aria-current="true">General</span></div>
+          <div class="props-body">
+            <div class="pp-head"><svg aria-hidden="true"><use href="#i-coin"/></svg><div><small>THE $BC NETWORK · GENESIS EDITION</small><b>MINING PASSPORT</b><span data-live="pp-member">Member #002109</span></div></div>
+            <dl class="kv">
+              <dt>Address</dt><dd data-live="pp-addr">1BCcWdnU57yq4QHBNVPdScFB54JkPGu28</dd>
+              <dt>Joined</dt><dd data-live="pp-joined">03/01/2009 18:15 · Era I - Genesis</dd>
+              <dt>Days mined</dt><dd><span data-live="pp-sessions">0</span> / 147</dd>
+              <dt>Hardware</dt><dd data-live="pp-hw">No rig yet</dd>
+            </dl>
+            <div class="pb pp-progress is-in" style="--v:0%" data-live="pp-bar"><i></i></div>
+            <ul class="stamps" data-live="stamps">
+              <li data-need="1"><svg aria-hidden="true"><use href="#i-block"/></svg><span>First Block</span><small>1 day mined</small></li>
+              <li data-need="7"><svg aria-hidden="true"><use href="#i-gpu"/></svg><span>First Week</span><small>7 days mined</small></li>
+              <li data-need="21"><svg aria-hidden="true"><use href="#i-clock"/></svg><span>Proof of Time</span><small>21 days mined</small></li>
+              <li data-need="84"><svg aria-hidden="true"><use href="#i-farm"/></svg><span>Industrial Miner</span><small>84 days mined</small></li>
+              <li data-need="100"><svg aria-hidden="true"><use href="#i-award"/></svg><span>Mining Legend</span><small>100 days mined</small></li>
+              <li data-need="126"><svg aria-hidden="true"><use href="#i-asic"/></svg><span>Halving Veteran</span><small>126 days mined</small></li>
+            </ul>
+            <p class="pp-slogan">History belongs to those who participate.</p>
+          </div>
+          <div class="dlg-foot"><button class="btn" type="button" data-act="mine"><span data-live="mine-cta-3">Start Mining</span></button><button class="btn default" type="button" data-act="passport"><span>Save Passport As…</span></button></div>
+        </div>
+        <div>
+          <h3 class="sep">Achievement categories</h3>
+          <div class="lv-wrap"><table class="lv">
+            <thead><tr><th scope="col">Achievement</th><th scope="col">Requirement</th><th scope="col">Reward</th></tr></thead>
+            <tbody>
+              <tr><td>Genesis OG</td><td>Join during Era I</td><td>Genesis profile badge</td></tr>
+              <tr><td>Faucet OG</td><td>Complete first faucet claim</td><td>Faucet badge</td></tr>
+              <tr><td>Rig Owner</td><td>Burn $BC for your first rig</td><td>Rig Owner badge</td></tr>
+              <tr><td>First Block</td><td>Mine your first block</td><td>Mining Passport stamp</td></tr>
+              <tr><td>First Week</td><td>Mine for 7 days</td><td>Mining Passport stamp</td></tr>
+              <tr><td>Proof of Time</td><td>Mine for 21 days</td><td>Mining Passport stamp and exclusive profile theme</td></tr>
+              <tr><td>Block Pioneer</td><td>Mine through 21,000 blocks</td><td>Commemorative badge</td></tr>
+              <tr><td>ASIC Pioneer</td><td>Upgrade a rig to ASIC</td><td>Exclusive miner skin</td></tr>
+              <tr><td>Farm Baron</td><td>Upgrade a rig to a Mining Farm</td><td>Industrial profile badge</td></tr>
+              <tr><td>Industrial Miner</td><td>Mine for 84 days</td><td>Mining Passport stamp</td></tr>
+              <tr><td>Mining Legend</td><td>Mine for 100 days</td><td>Mining Passport stamp and legendary profile badge</td></tr>
+              <tr><td>Halving Veteran</td><td>Mine for 126 days, through all six halvings</td><td>Special passport stamp</td></tr>
+              <tr><td>Satoshi Status</td><td>Mine in all 21 weeks</td><td>Genesis collectible</td></tr>
+            </tbody>
+          </table></div>
+          <h3 class="sep">How achievements work</h3>
+          <p>Achievements are generated automatically from your on-chain activity: the rigs you hold, the upgrades you burned for and the days you mined. Each one has a unique identifier, an eligibility condition, a completion timestamp and a cosmetic reward. Your rigs are the NFTs; the passport is the profile built on top of them. Shareable passport images are generated automatically and never expose private account information.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="page" id="statistics" aria-labelledby="h-stats">
+      <header class="wiz">
+        <div>
+          <h2 id="h-stats">Tokenomics</h2>
+          <p>A maximum supply of 21 million $BC. Five percent is locked in the mining contract and mined by rig owners. Every trade pays 2% to holders in WBTC, and every rig is paid for by burning $BC.</p>
+        </div>
+        <svg class="wiz-ico" aria-hidden="true"><use href="#i-pie"/></svg>
+      </header>
+      <div class="cols">
+        <fieldset class="group">
+          <legend>Max supply properties</legend>
+          <div class="disk">
+            <dl class="kv legend-kv">
+              <dt><i class="sw blue"></i>Public supply &amp; liquidity</dt><dd><span data-count="19946472">19,946,472</span> BC · 94.98%</dd>
+              <dt><i class="sw magenta"></i>Mining reserve</dt><dd><span data-count="1050000">1,050,000</span> BC · 5%</dd>
+              <dt><i class="sw s2"></i>Faucet reserve</dt><dd><span data-count="3528">3,528</span> BC · 0.02%</dd>
+              <dt class="cap">Capacity</dt><dd class="cap">21,000,000 BC</dd>
+            </dl>
+            <svg class="pie" viewBox="0 0 220 130" data-live="pie" data-reveal role="img" aria-label="Pie chart: 94.98% public supply and liquidity, 5% mining reserve, 0.02% faucet reserve"></svg>
+          </div>
+        </fieldset>
+        <fieldset class="group">
+          <legend>Mining reserve</legend>
+          <p class="big-line"><span data-count="1050000">1,050,000</span> BC</p>
+          <div class="stack-bar" data-reveal><i style="--w:100%" class="s1"></i></div>
+          <dl class="kv legend-kv">
+            <dt><i class="sw s1"></i>Mined by rig owners <small>100%</small></dt><dd>1,050,000 BC</dd>
+            <dt>Mined in the first 21 days</dt><dd>525,000 BC</dd>
+            <dt>Rigs that can ever exist</dt><dd>210</dd>
+          </dl>
+        </fieldset>
+      </div>
+      <div class="cols">
+        <fieldset class="group">
+          <legend>WBTC reflections</legend>
+          <p class="big-line">2% of every trade, paid in WBTC</p>
+          <dl class="kv">
+            <dt>Buy tax</dt><dd>2%</dd>
+            <dt>Sell tax</dt><dd>2%</dd>
+            <dt>Paid in</dt><dd>WBTC</dd>
+            <dt>Paid to</dt><dd>Wallets holding 2,100+ $BC, by balance</dd>
+            <dt>Claim needed</dt><dd>No, it arrives automatically</dd>
+            <dt>Rig needed</dt><dd>No</dd>
+          </dl>
+        </fieldset>
+        <fieldset class="group">
+          <legend>Burned for rigs</legend>
+          <p class="big-line">Up to <span data-count="793800">793,800</span> BC</p>
+          <dl class="kv">
+            <dt>Rig prices</dt><dd>2,100 to 3,780 BC</dd>
+            <dt>Share of each payment burned</dt><dd>100%</dd>
+            <dt>All 210 rigs as CPU Miners</dt><dd>441,000 BC · 2.10% of supply</dd>
+            <dt>All 210 rigs as Mining Farms</dt><dd>793,800 BC · 3.78% of supply</dd>
+            <dt>Burn address</dt><dd>0x0000...dEaD</dd>
+          </dl>
+        </fieldset>
+      </div>
+      <h3 class="sep">Mining distribution per era</h3>
+      <div class="cols">
+        <div class="lv-wrap"><table class="lv">
+          <thead><tr><th scope="col">Era</th><th scope="col" class="r">Per day</th><th scope="col" class="r">In era</th><th scope="col" class="r">Total mined</th></tr></thead>
+          <tbody>
+            <tr><td>Genesis</td><td class="r">25,000</td><td class="r">525,000</td><td class="r">525,000</td></tr>
+            <tr><td>The Faucet</td><td class="r">12,500</td><td class="r">262,500</td><td class="r">787,500</td></tr>
+            <tr><td>Pizza Day</td><td class="r">6,250</td><td class="r">131,250</td><td class="r">918,750</td></tr>
+            <tr><td>GPU Revolution</td><td class="r">3,125</td><td class="r">65,625</td><td class="r">984,375</td></tr>
+            <tr><td>Industrial Mining</td><td class="r">1,562.50</td><td class="r">32,812.50</td><td class="r">1,017,187.50</td></tr>
+            <tr><td>Digital Gold</td><td class="r">781.25</td><td class="r">16,406.25</td><td class="r">1,033,593.75</td></tr>
+            <tr><td>Satoshi Era</td><td class="r">390.63</td><td class="r">8,203.13</td><td class="r">1,041,796.88</td></tr>
+          </tbody>
+          <tfoot><tr><td>Season total</td><td class="r"></td><td class="r">1,041,796.88</td><td class="r">99.22%</td></tr></tfoot>
+        </table></div>
+        <figure class="xl-chart">
+          <svg viewBox="0 0 340 220" data-live="era-chart" data-reveal role="img" aria-label="Column chart of mining distribution per era, halving each era"></svg>
+        </figure>
+      </div>
+      <h3 class="sep">Cumulative token distribution</h3>
+      <div class="cols">
+        <figure class="xl-chart">
+          <svg viewBox="0 0 340 220" data-live="cum-chart" data-reveal role="img" aria-label="Line chart of cumulative mining distribution over 21 weeks"></svg>
+        </figure>
+        <div>
+          <p>Exactly <b>50%</b> of the mining reserve is mined in the first three weeks, just as half of all Bitcoin was mined in its first era. The schedule is public and fixed in the contract.</p>
+          <p>The distribution is fully predictable: by week nine <b>87.5%</b> of the reserve has been mined, and every era after that mines half of what is left. Early rigs mine the biggest blocks, and later eras add historical content, events, passports and achievements.</p>
+          <div class="bars compact" data-reveal>
+            <div class="bar"><span>Weeks 1-3</span><div class="pb" style="--v:50%"><i></i></div><b>50.00%</b></div>
+            <div class="bar"><span>Weeks 4-6</span><div class="pb" style="--v:25%"><i></i></div><b>25.00%</b></div>
+            <div class="bar"><span>Weeks 7-9</span><div class="pb" style="--v:12.5%"><i></i></div><b>12.50%</b></div>
+            <div class="bar"><span>Weeks 10-12</span><div class="pb" style="--v:6.25%"><i></i></div><b>6.25%</b></div>
+            <div class="bar"><span>Weeks 13-15</span><div class="pb" style="--v:3.13%"><i></i></div><b>3.13%</b></div>
+            <div class="bar"><span>Weeks 16-18</span><div class="pb" style="--v:1.56%"><i></i></div><b>1.56%</b></div>
+            <div class="bar"><span>Weeks 19-21</span><div class="pb" style="--v:.78%"><i></i></div><b>0.78%</b></div>
+          </div>
+        </div>
+      </div>
+      <div class="cols">
+        <div>
+          <h3 class="sep">The reserve over the Genesis Season</h3>
+          <div class="bars" data-reveal>
+            <div class="bar"><span>Mined in era I</span><div class="pb gold" style="--v:50%"><i></i></div><b>525,000 BC</b></div>
+            <div class="bar"><span>Mined in eras II to VII</span><div class="pb gold" style="--v:49.22%"><i></i></div><b>516,796.88 BC</b></div>
+            <div class="bar"><span>Mined after the season</span><div class="pb gray" style="--v:.78%"><i></i></div><b>8,203.13 BC</b></div>
+          </div>
+          <div class="fields two">
+            <span class="row"><span class="lbl">Mined in the 147-day season</span><output class="field num" data-count="1041797" data-suffix=" BC">1,041,797 BC</output></span>
+            <span class="row"><span class="lbl">Still halving after it</span><output class="field num" data-count="8203" data-suffix=" BC">8,203 BC</output></span>
+          </div>
+        </div>
+        <div>
+          <h3 class="sep">Where the coins sit</h3>
+          <ul class="tree" data-reveal>
+            <li><span class="node hot"><svg aria-hidden="true"><use href="#i-coin"/></svg><b>Mining contract</b> <small>1,050,000 BC · no owner</small></span>
+              <ul>
+                <li><span class="node"><svg aria-hidden="true"><use href="#i-pick"/></svg>Rig owners <small>claim any time</small></span>
+                  <ul><li><span class="node"><svg aria-hidden="true"><use href="#i-passport"/></svg>Paid by mining power</span></li></ul></li>
+              </ul></li>
+            <li><span class="node"><svg aria-hidden="true"><use href="#i-tap"/></svg>Faucet reserve <small>3,528 BC · set aside from supply</small></span></li>
+            <li><span class="node"><svg aria-hidden="true"><use href="#i-folder"/></svg>Burn address <small>every rig payment</small></span></li>
+          </ul>
+          <p>The whole mining reserve sits in the mining contract from before the first block. The contract has no owner and no admin keys: the schedule, the rig prices, the 210 rig limit, the daily rig release and the 3-rig wallet limit are fixed when it is deployed, and the reserve can only leave as mining rewards. Every balance is public on Ethereum.</p>
+        </div>
+      </div>
+      <h3 class="sep">Operating model</h3>
+      <div class="lv-wrap"><table class="lv two-col-mobile">
+        <thead><tr><th scope="col">Feature</th><th scope="col" class="r">Setting</th><th scope="col">Feature</th><th scope="col" class="r">Setting</th></tr></thead>
+        <tbody>
+          <tr><td>Maximum supply</td><td class="r">21,000,000 BC</td><td>Initial mining reward</td><td class="r">50 BC per block</td></tr>
+          <tr><td>Genesis Season</td><td class="r">21 weeks</td><td>Blocks per day</td><td class="r">500</td></tr>
+          <tr><td>Season duration</td><td class="r">147 days</td><td>Mining</td><td class="r">Passive, claim any time</td></tr>
+          <tr><td>Historical eras</td><td class="r">7</td><td>Hardware levels</td><td class="r">5</td></tr>
+          <tr><td>Halving interval</td><td class="r">21 days</td><td>Maximum mining multiplier</td><td class="r">2×</td></tr>
+          <tr><td>Halvings in the season</td><td class="r">6</td><td>Rigs that can ever exist</td><td class="r">210</td></tr>
+          <tr><td>Rig release</td><td class="r">30 a day, all out by day 7</td><td>Rigs one wallet can buy</td><td class="r">3</td></tr>
+          <tr><td>Mining reserve</td><td class="r">5% · 1,050,000 BC</td><td>Rig prices</td><td class="r">2,100 to 3,780 BC, burned</td></tr>
+          <tr><td>Trading tax</td><td class="r">2% buy, 2% sell</td><td>Tax paid to holders in</td><td class="r">WBTC, from 2,100 BC held</td></tr>
+          <tr><td>Faucet reward</td><td class="r">1 BC per person per day</td><td>Daily faucet capacity</td><td class="r">24 claims, one per hour</td></tr>
+          <tr><td>Faucet reserve</td><td class="r">3,528 BC, set aside from supply</td><td>Faucet period</td><td class="r">147 days</td></tr>
+        </tbody>
+      </table></div>
+      <p class="note">The model is deliberately simple: an easy user experience, controlled emissions and recurring community activity. The numbers on this page are the ones fixed in the mining contract.</p>
+    </section>
+
+    <section class="page" id="plan" aria-labelledby="h-plan">
+      <header class="wiz">
+        <div>
+          <h2 id="h-plan">Genesis Plan</h2>
+          <p>The complete plan as plain text: supply, WBTC reflections, mining rigs, rewards, the 21-day halving, the mining contract, the seven eras, the Mining Passport, the faucet and the operating model.</p>
+        </div>
+        <svg class="wiz-ico" aria-hidden="true"><use href="#i-doc"/></svg>
+      </header>
+      <div class="win notepad">
+        <div class="titlebar"><svg class="ico" aria-hidden="true"><use href="#i-doc"/></svg><p class="title">genesis-plan.txt - Notepad</p></div>
+        <pre class="np-body" tabindex="0" data-live="plan-text">Loading genesis-plan.txt…</pre>
+      </div>
+      <p class="np-foot"><a class="btn" href="genesis-plan.txt" download><span>Download genesis-plan.txt</span></a></p>
+    </section>
+
+    <section class="page finale" id="complete" aria-labelledby="h-complete">
+      <div class="finish">
+        <div class="banner">
+          <svg aria-hidden="true"><use href="#i-coin"/></svg>
+          <p class="b-name">$BC</p>
+          <p class="b-sub">THE BEGINNING, AGAIN.</p>
+          <ul>
+            <li>21 MILLION COINS.</li>
+            <li>21 WEEKS.</li>
+            <li>21-DAY HALVINGS.</li>
+            <li>7 ERAS.</li>
+            <li class="gold">ONE MEME.</li>
+          </ul>
+          <p class="b-peg">1 $BC = 1 $BTC</p>
+          <p class="b-note">A cultural meme, not a financial peg.</p>
+        </div>
+        <div class="finish-body">
+          <h2 id="h-complete">The end of the beginning.</h2>
+          <p>At the end of week 21 the Genesis Season closes with 99.22% of the mining reserve mined. A full season report follows: rigs online, blocks mined, $BC burned for rigs, WBTC paid to holders and community achievements. The rigs keep mining and the halvings keep coming until the last coin is out.</p>
+          <div class="fields four compact">
+            <span class="row"><span class="lbl">Season duration</span><output class="field num">147 days</output></span>
+            <span class="row"><span class="lbl">Scheduled blocks</span><output class="field num" data-count="73500">73,500</output></span>
+            <span class="row"><span class="lbl">Completed eras</span><output class="field num">7 / 7</output></span>
+            <span class="row"><span class="lbl">Halvings</span><output class="field num">6 / 6</output></span>
+          </div>
+          <p>After the seventh era the halvings carry on, just like Bitcoin, until the whole reserve has been mined. The schedule is fixed for good: the mining contract has no owner, rewards never reset to 50 BC, and every coin in the reserve leaves only as a mining reward.</p>
+          <p class="finish-big">What took Bitcoin years, takes us weeks.<br><b>You missed 2009. Welcome back.</b></p>
+          <p class="note">$BC is a Bitcoin-inspired memecoin and an experiment in internet culture. "1 $BC = 1 $BTC" is a meme: not a peg, not a valuation, not a promise of redemption. Nothing here is an offer or a forecast. The blockchain, launch platform, participant verification rules, development budget and legal review are still to be finalised; mainnet launch, reward wallets and community channels are TBA.</p>
+          <div class="finish-foot">
+            <a class="btn" href="#app"><span>&lt; Back to top</span></a>
+            <button class="btn default" type="button" data-act="passport"><span>Finish - save my Passport</span></button>
+          </div>
+        </div>
+      </div>
+      <p class="copyright">Copyright © 2009 - Reimagined.</p>
+    </section>
+  </div>
+
+  <footer class="statusbar" aria-live="off">
+    <span data-live="status-main">Testnet - demo, no real tokens</span>
+    <span data-live="status-era">Era I - Genesis</span>
+    <span data-live="status-conn">3 connections</span>
+    <span data-live="status-blocks">0 blocks</span>
+    <span data-live="status-tx">0 transactions</span>
+    <span class="grip" aria-hidden="true"></span>
+  </footer>
+</main>
+
+<div class="taskbar" aria-label="Taskbar">
+  <button class="task-start" type="button" data-act="about"><svg aria-hidden="true"><use href="#i-coin"/></svg><b>$BC</b></button>
+  <div class="task-btns">
+    <button class="task-btn is-active" type="button" data-act="toggle-app"><svg aria-hidden="true"><use href="#i-coin"/></svg><span>$BC - BC Core v0.1.0</span></button>
+  </div>
+  <div class="tray">
+    <button class="tray-btn" type="button" data-act="sound" aria-label="Sounds off"><svg class="snd-on" aria-hidden="true"><use href="#i-speaker-on"/></svg><svg class="snd-off" aria-hidden="true"><use href="#i-speaker-off"/></svg></button>
+    <button class="tray-btn" type="button" data-act="tray" aria-label="BC Core status"><svg aria-hidden="true"><use href="#i-coin"/></svg></button>
+    <time class="clock" data-live="clock">18:15</time>
+  </div>
+</div>
+
+<section class="win dlg" id="dlg-send" role="dialog" aria-modal="false" aria-labelledby="dlg-send-t" hidden>
+  <div class="titlebar"><svg class="ico" aria-hidden="true"><use href="#i-send"/></svg><p class="title" id="dlg-send-t">Send Coins</p><div class="capbtns"><button class="capbtn close" type="button" data-close aria-label="Close"><svg viewBox="0 0 11 11"><path d="M2 2l7 7M9 2L2 9"/></svg></button></div></div>
+  <form class="dlg-body" data-form="send" novalidate>
+    <label class="stack" for="s-to"><span>Pay to:</span></label>
+    <span class="inline"><input class="field" id="s-to" name="to" spellcheck="false" autocomplete="off" placeholder="$BC address"><button class="btn" type="button" data-act="book"><span>Address Book…</span></button></span>
+    <label class="stack" for="s-amt"><span>Amount:</span></label>
+    <input class="field num-in" id="s-amt" name="amount" inputmode="decimal" autocomplete="off" placeholder="0.00">
+    <p class="msg" data-live="send-msg" role="status"></p>
+    <p class="note">Testnet coins only. Alice is in your address book - she tested all that software.</p>
+    <div class="dlg-foot"><button class="btn default" type="submit"><span>Send</span></button><button class="btn" type="button" data-close><span>Cancel</span></button></div>
+  </form>
+</section>
+
+<section class="win dlg wide" id="dlg-book" role="dialog" aria-modal="false" aria-labelledby="dlg-book-t" hidden>
+  <div class="titlebar"><svg class="ico" aria-hidden="true"><use href="#i-book"/></svg><p class="title" id="dlg-book-t">Address Book</p><div class="capbtns"><button class="capbtn close" type="button" data-close aria-label="Close"><svg viewBox="0 0 11 11"><path d="M2 2l7 7M9 2L2 9"/></svg></button></div></div>
+  <div class="dlg-body">
+    <div class="lv-wrap"><table class="lv book">
+      <thead><tr><th scope="col">Name</th><th scope="col">Address</th></tr></thead>
+      <tbody data-live="book">
+        <tr tabindex="0" data-pay="1ALiCeJ7vQ2pW9tHbXkR4mN8sD3fG6yZ5e"><td>Alice <small>(testnet)</small></td><td class="hash">1ALiCeJ7vQ2pW9tHbXkR4mN8sD3fG6yZ5e</td></tr>
+        <tr class="muted"><td>Mining contract <small>(public)</small></td><td>TBA at launch</td></tr>
+        <tr class="muted"><td>$BC token <small>(public)</small></td><td>TBA at launch</td></tr>
+        <tr class="muted"><td>Burn address <small>(public)</small></td><td class="hash">0x000000000000000000000000000000000000dEaD</td></tr>
+      </tbody>
+    </table></div>
+    <p class="note">The reward wallets will be published so anyone can check them - part of the plan's transparency rules.</p>
+  </div>
+  <div class="dlg-foot"><button class="btn default" type="button" data-act="pay-alice"><span>Pay Alice…</span></button><button class="btn" type="button" data-close><span>Close</span></button></div>
+</section>
+
+<section class="win dlg" id="dlg-wallets" role="dialog" aria-modal="false" aria-labelledby="dlg-wallets-t" hidden>
+  <div class="titlebar"><svg class="ico" aria-hidden="true"><use href="#i-coin"/></svg><p class="title" id="dlg-wallets-t">Connect Wallet</p><div class="capbtns"><button class="capbtn close" type="button" data-close aria-label="Close"><svg viewBox="0 0 11 11"><path d="M2 2l7 7M9 2L2 9"/></svg></button></div></div>
+  <div class="dlg-body">
+    <p>Pick the wallet to mine with:</p>
+    <ul class="wallet-list" id="wallet-list"></ul>
+  </div>
+  <div class="dlg-foot"><button class="btn" type="button" data-close><span>Cancel</span></button></div>
+</section>
+
+<section class="win dlg" id="dlg-phone" role="dialog" aria-modal="false" aria-labelledby="dlg-phone-t" hidden>
+  <div class="titlebar"><svg class="ico" aria-hidden="true"><use href="#i-coin"/></svg><p class="title" id="dlg-phone-t">Phone wallet</p><div class="capbtns"><button class="capbtn close" type="button" data-close aria-label="Close"><svg viewBox="0 0 11 11"><path d="M2 2l7 7M9 2L2 9"/></svg></button></div></div>
+  <div class="dlg-body phone-wallet">
+    <p>Open bctoken.org inside your wallet app. Its built-in browser connects straight away: burn $BC for a rig, claim and use the faucet right there.</p>
+    <ul class="wallet-list">
+      <li><a class="btn wallet-pick" href="https://metamask.app.link/dapp/bctoken.org"><span>Open in MetaMask</span></a></li>
+      <li><a class="btn wallet-pick" href="https://link.trustwallet.com/open_url?coin_id=60&amp;url=https%3A%2F%2Fbctoken.org"><span>Open in Trust Wallet</span></a></li>
+      <li><a class="btn wallet-pick" href="https://go.cb-w.com/dapp?cb_url=https%3A%2F%2Fbctoken.org"><span>Open in Coinbase Wallet</span></a></li>
+      <li><a class="btn wallet-pick" href="https://phantom.app/ul/browse/https%3A%2F%2Fbctoken.org?ref=https%3A%2F%2Fbctoken.org"><span>Open in Phantom</span></a></li>
+    </ul>
+    <p class="note">Rabby, OKX, Rainbow, Zerion and other wallets: open the browser inside the app and go to <b>bctoken.org</b>.</p>
+    <div class="phone-qr"><svg class="qr" role="img" aria-label="QR code: open bctoken.org in MetaMask" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 31 31" shape-rendering="crispEdges"><path fill="#ffffff" d="M0 0h31v31H0z"/><path stroke="#000000" d="M1 1.5h7m1 0h2m2 0h1m3 0h5m1 0h7M1 2.5h1m5 0h1m1 0h2m6 0h2m2 0h1m1 0h1m5 0h1M1 3.5h1m1 0h3m1 0h1m2 0h1m2 0h5m1 0h3m1 0h1m1 0h3m1 0h1M1 4.5h1m1 0h3m1 0h1m1 0h7m2 0h1m1 0h1m2 0h1m1 0h3m1 0h1M1 5.5h1m1 0h3m1 0h1m2 0h1m1 0h1m1 0h4m2 0h1m2 0h1m1 0h3m1 0h1M1 6.5h1m5 0h1m2 0h1m1 0h1m2 0h1m2 0h3m2 0h1m5 0h1M1 7.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M9 8.5h2m4 0h4m1 0h1M1 9.5h1m1 0h2m1 0h3m2 0h3m2 0h4m3 0h1m2 0h1m1 0h2M1 10.5h2m2 0h1m2 0h2m2 0h3m2 0h4m1 0h4m3 0h1M1 11.5h1m1 0h1m1 0h3m1 0h2m3 0h1m6 0h3m3 0h2M1 12.5h5m3 0h2m1 0h3m4 0h2m1 0h2m5 0h1M2 13.5h2m2 0h2m2 0h2m2 0h6m1 0h1m4 0h2M4 14.5h1m3 0h1m3 0h6m2 0h1m2 0h1m3 0h3M1 15.5h3m1 0h1m1 0h3m1 0h3m1 0h1m2 0h3m2 0h1m3 0h3M1 16.5h6m8 0h1m8 0h2m2 0h1M2 17.5h1m3 0h2m1 0h2m1 0h1m1 0h1m4 0h1m2 0h1m2 0h2m1 0h1M2 18.5h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h3m4 0h2m1 0h1m1 0h3M1 19.5h1m4 0h4m1 0h1m1 0h2m1 0h1m4 0h2m1 0h2m1 0h1M3 20.5h1m5 0h1m1 0h2m2 0h2m1 0h1m2 0h3m3 0h1M2 21.5h1m2 0h4m1 0h1m4 0h1m1 0h11M9 22.5h2m1 0h1m4 0h1m1 0h1m1 0h1m3 0h5M1 23.5h7m1 0h1m1 0h2m1 0h1m2 0h2m1 0h2m1 0h1m1 0h2m1 0h1M1 24.5h1m5 0h1m1 0h2m1 0h1m1 0h3m2 0h1m1 0h1m3 0h2M1 25.5h1m1 0h3m1 0h1m3 0h3m4 0h1m2 0h5m1 0h3M1 26.5h1m1 0h3m1 0h1m1 0h1m5 0h2m1 0h2m2 0h1m1 0h3m2 0h1M1 27.5h1m1 0h3m1 0h1m1 0h2m1 0h2m3 0h1m3 0h1m2 0h1m2 0h1m1 0h1M1 28.5h1m5 0h1m2 0h1m1 0h1m3 0h1m2 0h1m1 0h6m1 0h1M1 29.5h7m1 0h1m1 0h2m2 0h1m1 0h1m1 0h1m1 0h3m1 0h1m2 0h1"/></svg>
+<p class="note">On a computer? Scan this with your phone camera to open bctoken.org in MetaMask. With a wallet extension on this computer (Rabby, MetaMask, Coinbase, Trust), use Connect Wallet instead: <a href="https://rabby.io" target="_blank" rel="noopener">get Rabby</a> or <a href="https://metamask.io/download/" target="_blank" rel="noopener">MetaMask</a>.</p></div>
+  </div>
+  <div class="dlg-foot"><button class="btn default" type="button" data-close><span>Close</span></button></div>
+</section>
+
+<section class="win dlg" id="dlg-about" role="dialog" aria-modal="false" aria-labelledby="dlg-about-t" hidden>
+  <div class="titlebar"><svg class="ico" aria-hidden="true"><use href="#i-coin"/></svg><p class="title" id="dlg-about-t">About BC Core</p><div class="capbtns"><button class="capbtn close" type="button" data-close aria-label="Close"><svg viewBox="0 0 11 11"><path d="M2 2l7 7M9 2L2 9"/></svg></button></div></div>
+  <div class="dlg-body about">
+    <svg aria-hidden="true"><use href="#i-coin"/></svg>
+    <div>
+      <p><b>BC Core</b> version 0.1.0 Alpha (testnet)</p>
+      <p>Copyright © 2009 - Reimagined.</p>
+      <p>This is experimental software. $BC is a Bitcoin-inspired memecoin and an experiment in internet culture. 1 $BC = 1 $BTC is a cultural meme, not a financial peg.</p>
+    </div>
+  </div>
+  <div class="dlg-foot"><button class="btn default" type="button" data-close><span>OK</span></button></div>
+</section>
+
+<section class="win dlg" id="dlg-tip" role="dialog" aria-modal="false" aria-labelledby="dlg-tip-t" hidden>
+  <div class="titlebar"><svg class="ico" aria-hidden="true"><use href="#i-info"/></svg><p class="title" id="dlg-tip-t">Tip of the Day</p><div class="capbtns"><button class="capbtn close" type="button" data-close aria-label="Close"><svg viewBox="0 0 11 11"><path d="M2 2l7 7M9 2L2 9"/></svg></button></div></div>
+  <div class="dlg-body tip">
+    <svg aria-hidden="true"><use href="#i-coin"/></svg>
+    <div><p class="tip-h">Did you know…</p><p data-live="tip-text"></p></div>
+  </div>
+  <div class="dlg-foot spread"><label class="chk-box"><input type="checkbox" data-act="tips-startup"> Show tips at startup</label><span><button class="btn default" type="button" data-act="tip-next"><span>Next Tip</span></button> <button class="btn" type="button" data-close><span>Close</span></button></span></div>
+</section>
+
+<section class="win dlg" id="dlg-reset" role="alertdialog" aria-modal="false" aria-labelledby="dlg-reset-t" hidden>
+  <div class="titlebar"><svg class="ico" aria-hidden="true"><use href="#i-warn"/></svg><p class="title" id="dlg-reset-t">BC Core</p><div class="capbtns"><button class="capbtn close" type="button" data-close aria-label="Close"><svg viewBox="0 0 11 11"><path d="M2 2l7 7M9 2L2 9"/></svg></button></div></div>
+  <div class="dlg-body about"><svg aria-hidden="true"><use href="#i-warn"/></svg><p>Reset your testnet wallet? Your testnet balance, transactions and passport progress are erased and the season restarts at the genesis block.</p></div>
+  <div class="dlg-foot"><button class="btn default" type="button" data-act="reset-yes"><span>Yes</span></button><button class="btn" type="button" data-close><span>No</span></button></div>
+</section>
+
+<div class="splash" data-live="splash" hidden>
+  <div class="splash-card">
+    <svg aria-hidden="true"><use href="#i-coin"/></svg>
+    <div>
+      <p class="s-name">BC Core</p>
+      <p class="s-ver">version 0.1.0 alpha · testnet</p>
+      <p class="s-msg" data-live="splash-msg">Loading addresses…</p>
+      <div class="pb is-in" data-live="splash-bar" style="--v:8%"><i></i></div>
+    </div>
+    <p class="s-tag">You missed 2009. Welcome back.</p>
+  </div>
+</div>
+
+<div data-live="balloons"></div>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
